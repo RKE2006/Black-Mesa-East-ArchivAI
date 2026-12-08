@@ -989,18 +989,3 @@ body {
     }
 
 }
-
-.developer-link {
-    display: block;
-    color: inherit;
-    text-decoration: none;
-    cursor: pointer;
-}
-
-.developer-link:hover {
-    background: rgba(255,255,255,0.05);
-}
-
-.developer-link label {
-    cursor: pointer;
-}
