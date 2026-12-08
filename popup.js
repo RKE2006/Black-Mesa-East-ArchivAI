@@ -733,12 +733,12 @@ document.querySelectorAll(
 const photos = [
     {
         title: "PHOTO 001",
-        src: "images/GORDON/GF_001.JPG",
+        src: "images/GORDON/GF_001.jpg",
         description: "Freeman in standard Black Mesa HEV protective equipment."
     },
     {
         title: "PHOTO 002",
-        src: "images/GORDON/GF_002.JPG",
+        src: "images/GORDON/GF_002.jpg",
         description: "Freeman during initial facility operations, prior to the Resonance Cascade."
     },
     {
@@ -748,17 +748,17 @@ const photos = [
     },
     {
         title: "PHOTO 004",
-        src: "images/GORDON/GF_004.JPG",
+        src: "images/GORDON/GF_004.jpg",
         description: "Freeman following the loss of his right hand."
     },
     {
         title: "PHOTO 005",
-        src: "images/GORDON/GF_005.JPG",
+        src: "images/GORDON/GF_005.jpg",
         description: "Freeman equipped with the experimental weaponized prosthetic supplied by Darnold during the final Xen confrontation."
     },
     {
         title: "PHOTO 006",
-        src: "images/GORDON/GF_006.JPG",
+        src: "images/GORDON/GF_006.jpg",
         description: "Unverified image recovered from an unidentified virtual reality simulation archive. Subject identification probable."
     }
 ];
@@ -814,12 +814,12 @@ document.addEventListener("keydown", function(event) {
 const coomerPhotos = [
     {
         title: "PHOTO 001",
-        src: "images/COOMER/COOMER_1.PNG",
+        src: "images/COOMER/COOMER_1.png",
         description: "Coomer alongside Gordon Freeman and other Science Team personnel. REDACTED - FACILITY SECURITY FOOTAGE RECOVERED."
     },
     {
         title: "PHOTO 002",
-        src: "images/COOMER/COOMER_2.PNG",
+        src: "images/COOMER/COOMER_2.png",
         description: "Multiple duplicate instances of Coomer recovered from facility security footage. REDACTED - CLONING INCIDENT UNDER INVESTIGATION."
     },
     {
@@ -935,7 +935,7 @@ const bubbyPhotos = [
     },
     {
         title: "PHOTO 002",
-        src: "images/BUBBY/BUBBY_2.JPG",
+        src: "images/BUBBY/BUBBY_2.jpg",
         description: "Subject alongside Dr. Harold Coomer during Science Team operations. REDACTED - SECURITY FOOTAGE PARTIALLY RECOVERED."
     },
     {
@@ -945,7 +945,7 @@ const bubbyPhotos = [
     },
     {
         title: "PHOTO 004",
-        src: "images/BUBBY/BUBBY_4.JPG",
+        src: "images/BUBBY/BUBBY_4.jpg",
         description: "Subject during BENREY confrontation utilizing their fire abilities. REDACTED - ANOMALOUS BIOLOGICAL ACTIVITY DETECTED."
     }
 ];
@@ -1041,12 +1041,12 @@ document.addEventListener("keydown", function(event) {
 const tommyPhotos = [
     {
         title: "PHOTO 001",
-        src: "images/TOMMY/TOMMY_1.JPG",
+        src: "images/TOMMY/TOMMY_1.jpg",
         description: "Coolatta during routine laboratory operations. REDACTED - IMAGE RECOVERED."
     },
     {
         title: "PHOTO 002",
-        src: "images/TOMMY/TOMMY_4.JPG",
+        src: "images/TOMMY/TOMMY_4.jpg",
         description: "Subject alongside Gordon Freeman during the Resonance Cascade Incident."
     },
     {
@@ -1167,12 +1167,12 @@ const benreyPhotos = [
     },
     {
         title: "PHOTO 002",
-        src: "images/BENREY/BENREY_1.JPG",
+        src: "images/BENREY/BENREY_1.jpg",
         description: "Subject during identification verification involving Dr. Gordon Freeman. REDACTED - SECURITY FOOTAGE PARTIALLY RECOVERED."
     },
     {
         title: "PHOTO 003",
-        src: "images/BENREY/BENREY_2.PNG",
+        src: "images/BENREY/BENREY_2.png",
         description: "Unidentified biological material associated with BLACK MESA SWEET VOICE. REDACTED - BIOLOGICAL CLASSIFICATION PENDING."
     },
     {
@@ -1182,7 +1182,7 @@ const benreyPhotos = [
     },
     {
         title: "PHOTO 005",
-        src: "images/BENREY/BENREY_3.JPG",
+        src: "images/BENREY/BENREY_3.jpg",
         description: "Subject during the final Xen confrontation. REDACTED - IMAGE SEVERELY CORRUPTED."
     },
     {
