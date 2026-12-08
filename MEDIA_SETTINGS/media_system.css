@@ -1,0 +1,1430 @@
+
+/* =========================================
+   BLACK MESA EAST ARCHIVAL DATABASE
+   MEDIA & SYSTEM SETTINGS
+   STANDALONE STYLESHEET
+========================================= */
+
+
+/* =========================================
+   1. CUSTOM FONTS
+========================================= */
+
+@font-face {
+    font-family: "Retron2000";
+    src: url("fonts/Retron2000.ttf") format("truetype");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Speedwriter";
+    src: url("fonts/Speedwriter.ttf") format("truetype");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Finurlig";
+    src: url("fonts/Finurlig DEMO Regular 400.otf") format("opentype");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Terminal Grotesque";
+    src: url("fonts/terminal-grotesque.grotesque-regular.ttf") format("truetype");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Ticking Timebomb BB";
+    src: url("fonts/ticking-timebomb-bb.regular.ttf") format("truetype");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "DPComic";
+    src: url("fonts/dpcomic.regular.ttf") format("truetype");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Unispace Bold";
+    src: url("fonts/Unispace Bd It.otf") format("opentype");
+    font-weight: bold;
+    font-style: italic;
+    font-display: swap;
+}
+
+
+/* =========================================
+   2. GLOBAL RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    width: 100%;
+
+    font-family: "Trebuchet MS", sans-serif;
+
+    background-color: #213eff;
+    color: #ffffff;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================================
+   3. MAIN PAGE CONTAINER
+========================================= */
+
+.database-panel {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    min-height: 100vh;
+
+    background-color: #213eff;
+}
+
+
+/* =========================================
+   4. SYSTEM INFORMATION
+========================================= */
+
+.system-info {
+    position: absolute;
+
+    top: 15px;
+    left: 15px;
+
+    z-index: 2;
+
+    font-size: 10px;
+    line-height: 1.5;
+
+    color: #ffffff;
+}
+
+.system-info p {
+    margin-bottom: 2px;
+}
+
+
+/* =========================================
+   5. SYSTEM BACKUP INFORMATION
+========================================= */
+
+.backup-info {
+    position: absolute;
+
+    right: 15px;
+    bottom: 15px;
+
+    z-index: 2;
+
+    text-align: right;
+
+    font-size: 10px;
+    line-height: 1.5;
+
+    color: #ffffff;
+}
+
+.backup-info p {
+    margin-bottom: 2px;
+}
+
+/* =========================================
+   6. MAIN DATABASE CONTENT
+========================================= */
+
+.database-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    max-width: 800px;
+
+    margin: auto;
+    padding: 35px 20px;
+
+    text-align: center;
+}
+
+
+/* =========================================
+   SYSTEM ICON POSITION
+========================================= */
+
+.logo-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    margin-top: 45px;
+    margin-bottom: 15px;
+}
+
+.page-icon {
+    display: block;
+
+    width: 150px;
+    height: 150px;
+
+    margin: 0 auto;
+
+    object-fit: contain;
+}
+
+
+/* =========================================
+   8. PAGE HEADING
+========================================= */
+
+.personnel-heading {
+    width: 100%;
+    max-width: 600px;
+
+    margin: 10px auto 25px;
+
+    text-align: center;
+}
+
+.personnel-heading h1 {
+    margin-bottom: 10px;
+
+    color: #ffffff;
+
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.personnel-heading p {
+    max-width: 550px;
+
+    margin: 0 auto;
+
+    color: #ffffff;
+
+    font-size: 11px;
+    font-weight: normal;
+    line-height: 1.7;
+}
+
+/* =========================================
+   9. RETURN BUTTON
+========================================= */
+
+.return-button {
+    display: inline-block;
+
+    padding: 12px 24px;
+    margin: 12px auto 25px;
+
+    border: 1px solid #ffffff;
+
+    color: #ffffff;
+    background-color: transparent;
+
+    font-size: 12px;
+    text-align: center;
+    text-decoration: none;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.return-button:hover,
+.return-button:focus-visible {
+    background-color: #ffffff;
+    color: #213eff;
+}
+
+.return-button:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   10. DATABASE CATEGORY BUTTONS
+========================================= */
+
+.database-option {
+    display: block;
+
+    width: 100%;
+    max-width: 420px;
+
+    margin: 0 auto 12px;
+}
+
+/* CATEGORY BUTTON BOX */
+
+.database-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 110px;
+    height: auto;
+
+    padding: 18px 22px;
+
+    border: 1px solid #ffffff;
+
+    color: #ffffff;
+    background-color: transparent;
+
+    text-align: center;
+    text-decoration: none;
+
+    overflow-wrap: anywhere;
+    word-break: normal;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+
+/* CATEGORY TITLE */
+
+.button-title {
+    display: block;
+
+    width: 100%;
+
+    margin: 0 0 8px;
+    padding: 0;
+
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1.4;
+
+    text-align: center;
+}
+
+
+/* CATEGORY DESCRIPTION */
+
+.button-description {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    font-size: 11px;
+    font-style: italic;
+    font-weight: normal;
+
+    line-height: 1.6;
+    text-align: center;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* HOVER EFFECT */
+
+.database-button:hover,
+.database-button:focus-visible {
+    background-color: #ffffff;
+    color: #213eff;
+}
+
+
+/* KEYBOARD ACCESSIBILITY */
+
+.database-button:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
+}
+
+
+/* MOBILE BUTTON BOXES */
+
+@media (max-width: 600px) {
+
+    .database-option {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .database-button {
+        width: 100%;
+        min-height: 100px;
+        height: auto;
+
+        padding: 17px 15px;
+    }
+
+    .button-title {
+        font-size: 14px;
+    }
+
+    .button-description {
+        font-size: 11px;
+    }
+}
+
+/* =========================================
+   11. ARCHIVE NOTICE
+========================================= */
+
+.archive-notice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 96%;
+    max-width: 800px;
+
+    margin: 5px auto 12px;
+    padding: 18px 20px;
+
+    background-color: #000000;
+
+    color: #ffffff;
+    text-align: center;
+}
+
+/* =========================================
+   12. ARCHIVE NOTICE ICON
+========================================= */
+
+.archive-notice-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 50px;
+    height: 50px;
+
+    margin-bottom: 8px;
+}
+
+.archive-notice-icon img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+
+/* =========================================
+   13. ARCHIVE NOTICE HEADING
+========================================= */
+
+.archive-notice h2 {
+    margin-bottom: 8px;
+
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   14. ARCHIVE NOTICE DESCRIPTION
+========================================= */
+
+.archive-notice p {
+    margin: 3px 0;
+
+    color: #ffffff;
+
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   15. ARCHIVE NOTICE EMPHASIS
+========================================= */
+
+.archive-notice strong {
+    color: #ffa100;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   16. CRT SCANLINES
+========================================= */
+
+body::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 999;
+    pointer-events: none;
+
+    opacity: 0.16;
+
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.35) 0px,
+        rgba(255, 255, 255, 0.35) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+
+    animation: tv-static 0.15s steps(4) infinite;
+}
+
+
+/* =========================================
+   17. CRT SCREEN VIGNETTE
+========================================= */
+
+body::after {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 1000;
+    pointer-events: none;
+
+    background: radial-gradient(
+        ellipse at center,
+        transparent 40%,
+        rgba(0, 0, 0, 0.15) 65%,
+        rgba(0, 0, 0, 0.45) 100%
+    );
+}
+
+
+/* =========================================
+   18. CRT STATIC ANIMATION
+========================================= */
+
+@keyframes tv-static {
+
+    0% {
+        transform: translateY(0);
+    }
+
+    25% {
+        transform: translateY(1px);
+    }
+
+    50% {
+        transform: translateY(-1px);
+    }
+
+    75% {
+        transform: translateY(2px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+
+}
+
+/* =========================================
+   19. DESKTOP LAYOUT
+========================================= */
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+body {
+    min-height: 100vh;
+    width: 100%;
+
+    font-family: "Trebuchet MS", sans-serif;
+
+    background-color: #213eff;
+    color: #ffffff;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* =========================================
+   20. TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 800px) {
+
+    .database-panel {
+        min-height: 100vh;
+        height: auto;
+
+        overflow: visible;
+
+        padding: 20px 15px;
+    }
+
+    .database-content {
+        width: 100%;
+        padding: 30px 15px;
+    }
+
+    .page-icon {
+        width: 130px;
+        height: 130px;
+    }
+
+    .personnel-heading h1 {
+        font-size: 17px;
+    }
+
+    .database-option {
+        max-width: 450px;
+    }
+
+    .archive-notice {
+        max-width: 700px;
+    }
+
+    html,
+    body {
+        height: auto;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+}
+
+
+/* =========================================
+   21. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+
+    /* PAGE LAYOUT */
+
+    .database-panel {
+        min-height: 100vh;
+        height: auto;
+
+        padding: 10px 12px 25px;
+
+        overflow: visible;
+    }
+
+
+    /* SYSTEM INFORMATION */
+
+    .system-info {
+        position: relative;
+
+        top: auto;
+        left: auto;
+
+        width: 100%;
+        padding: 10px 5px;
+
+        font-size: 9px;
+    }
+
+
+    /* MAIN CONTENT */
+
+    .database-content {
+        width: 100%;
+
+        margin: 0 auto;
+        padding: 20px 5px 25px;
+    }
+
+
+    /* SYSTEM ICON */
+
+    .page-icon {
+        width: 110px;
+        height: 110px;
+    }
+
+
+    /* PAGE HEADING */
+
+    .personnel-heading {
+        margin: 12px auto 22px;
+    }
+
+    .personnel-heading h1 {
+        font-size: 15px;
+    }
+
+    .personnel-heading p {
+        font-size: 10px;
+        line-height: 1.7;
+    }
+
+
+    /* CATEGORY BUTTONS */
+
+    .database-option {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+
+    .database-button {
+        min-height: 95px;
+        padding: 16px 12px;
+    }
+
+    .button-title {
+        font-size: 14px;
+    }
+
+    .button-description {
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+
+    /* RETURN BUTTONS */
+
+    .return-button {
+        padding: 12px 20px;
+        font-size: 11px;
+    }
+
+    .archive-notice + .return-button {
+    display: block;
+
+    width: fit-content;
+
+    margin: 10px auto 25px;
+    text-align: center;
+}
+
+    /* ARCHIVE NOTICE */
+
+    .archive-notice {
+        width: 100%;
+        padding: 15px 12px;
+    }
+
+    .archive-notice-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .archive-notice p {
+        font-size: 10px;
+    }
+
+
+    /* BACKUP INFORMATION */
+
+    .backup-info {
+        position: relative;
+
+        right: auto;
+        bottom: auto;
+
+        width: 100%;
+        margin-top: 20px;
+
+        text-align: right;
+        font-size: 9px;
+    }
+
+}
+
+
+/* =========================================
+   22. SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 380px) {
+
+    .personnel-heading h1 {
+        font-size: 14px;
+    }
+
+    .personnel-heading p {
+        font-size: 10px;
+    }
+
+    .page-icon {
+        width: 95px;
+        height: 95px;
+    }
+
+    .database-button {
+        padding: 14px 10px;
+    }
+
+    .button-title {
+        font-size: 13px;
+    }
+
+    .button-description {
+        font-size: 10px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .logo-section {
+        margin-top: 25px;
+        margin-bottom: 12px;
+    }
+
+    .database-option {
+        margin-bottom: 12px;
+    }
+
+    .archive-notice {
+        margin-top: 5px;
+        margin-bottom: 12px;
+    }
+
+}
+
+/* =========================================
+   23. MEDIA ARCHIVE DIRECTORY
+========================================= */
+
+.media-section {
+    display: block;
+
+    width: 100%;
+    max-width: 700px;
+
+    margin: 12px auto;
+    text-align: left;
+}
+
+
+/* =========================================
+   24. COLLAPSIBLE DIRECTORY
+========================================= */
+
+.media-directory {
+    width: 100%;
+
+    border: 1px solid #ffffff;
+
+    background-color: transparent;
+}
+
+
+/* =========================================
+   25. DIRECTORY HEADING
+========================================= */
+
+.media-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+    min-height: 55px;
+
+    padding: 15px 18px;
+
+    color: #ffffff;
+    background-color: transparent;
+
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+    list-style: none;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+
+/* REMOVE DEFAULT MARKER */
+
+.media-heading::-webkit-details-marker {
+    display: none;
+}
+
+.media-heading::marker {
+    content: "";
+}
+
+
+/* HEADING HOVER */
+
+.media-heading:hover {
+    background-color: #ffffff;
+    color: #213eff;
+}
+
+
+/* =========================================
+   26. DIRECTORY INDICATOR
+========================================= */
+
+.directory-indicator::before {
+    content: "+";
+
+    font-size: 20px;
+    font-weight: normal;
+}
+
+.media-directory[open] .directory-indicator::before {
+    content: "−";
+}
+
+
+/* =========================================
+   27. EXPANDED DIRECTORY CONTENT
+========================================= */
+
+.media-content {
+    width: 100%;
+
+    padding: 20px;
+
+    border-top: 1px solid #ffffff;
+
+    background-color: rgba(0, 0, 0, 0.08);
+}
+
+
+/* DIRECTORY DESCRIPTION */
+
+.media-description {
+    margin-bottom: 18px;
+
+    color: #ffffff;
+
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   28. MEDIA GRID
+========================================= */
+
+.media-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 15px;
+
+    width: 100%;
+}
+
+
+/* =========================================
+   29. MEDIA CARDS
+========================================= */
+
+.media-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    min-width: 0;
+
+    padding: 12px;
+
+    border: 1px solid #ffffff;
+
+    color: #ffffff;
+    background-color: transparent;
+
+    font-family: inherit;
+    text-align: left;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+
+/* CARD HOVER */
+
+.media-card:hover {
+    background-color: #ffffff;
+    color: #213eff;
+}
+
+
+/* =========================================
+   30. MEDIA THUMBNAILS
+========================================= */
+
+.media-thumbnail {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    aspect-ratio: 4 / 3;
+
+    margin-bottom: 10px;
+
+    overflow: hidden;
+
+    border: 1px dashed #ffffff;
+
+    color: #ffffff;
+    background-color: rgba(0, 0, 0, 0.15);
+
+    font-size: 10px;
+    text-align: center;
+}
+
+
+/* THUMBNAIL IMAGES */
+
+.media-thumbnail img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+/* =========================================
+   31. MEDIA TITLES & FILE INFORMATION
+========================================= */
+
+.media-title {
+    display: block;
+
+    margin-bottom: 5px;
+
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.media-file {
+    display: block;
+
+    color: inherit;
+
+    font-size: 9px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   32. VIDEO CONTAINERS
+========================================= */
+
+.media-video {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    margin-bottom: 10px;
+
+    overflow: hidden;
+
+    border: 1px solid #ffffff;
+    background-color: #000000;
+}
+
+.media-video video {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+
+/* =========================================
+   33. AUDIO ENTRIES
+========================================= */
+
+.audio-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+    width: 100%;
+}
+
+.audio-entry {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    width: 100%;
+    padding: 15px;
+
+    border: 1px solid #ffffff;
+
+    background-color: rgba(0, 0, 0, 0.12);
+}
+
+.audio-information {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+.audio-entry audio {
+    display: block;
+
+    width: 100%;
+}
+
+
+/* =========================================
+   34. MISCELLANEOUS FILE PLACEHOLDERS
+========================================= */
+
+.file-placeholder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    aspect-ratio: 4 / 3;
+
+    margin-bottom: 10px;
+
+    border: 1px dashed #ffffff;
+
+    color: #ffffff;
+    background-color: rgba(0, 0, 0, 0.15);
+
+    font-size: 24px;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   35. MEDIA KEYBOARD ACCESSIBILITY
+========================================= */
+
+.media-heading:focus-visible,
+.media-card:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   36. IMAGE VIEWER OVERLAY
+========================================= */
+
+.media-viewer {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 2000;
+
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 30px;
+
+    background-color: rgba(0, 0, 0, 0.94);
+}
+
+
+/* ACTIVE VIEWER */
+
+.media-viewer.active {
+    display: flex;
+}
+
+
+/* VIEWER CONTENT */
+
+.viewer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    max-width: 1100px;
+    max-height: 90vh;
+
+    gap: 15px;
+}
+
+
+/* ENLARGED IMAGE */
+
+.viewer-content img {
+    display: block;
+
+    max-width: 100%;
+    max-height: 80vh;
+
+    object-fit: contain;
+
+    border: 1px solid #ffffff;
+}
+
+
+/* IMAGE CAPTION */
+
+.viewer-content p {
+    color: #ffffff;
+
+    font-size: 12px;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+
+/* VIEWER CLOSE BUTTON */
+
+.viewer-close {
+    position: absolute;
+
+    top: 20px;
+    right: 30px;
+
+    padding: 5px 12px;
+
+    border: 1px solid #ffffff;
+
+    color: #ffffff;
+    background-color: transparent;
+
+    font-size: 30px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.viewer-close:hover {
+    color: #213eff;
+    background-color: #ffffff;
+}
+
+.viewer-close:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   37. MEDIA ARCHIVE TABLET LAYOUT
+========================================= */
+
+@media (max-width: 800px) {
+
+    .media-section {
+        max-width: 100%;
+    }
+
+}
+
+
+/* =========================================
+   38. MEDIA ARCHIVE MOBILE LAYOUT
+========================================= */
+
+@media (max-width: 600px) {
+
+    .media-section {
+        width: 100%;
+        margin: 10px auto;
+    }
+
+    .media-heading {
+        min-height: 48px;
+        padding: 13px 12px;
+
+        font-size: 10px;
+    }
+
+    .media-content {
+        padding: 13px;
+    }
+
+    .media-description {
+        font-size: 10px;
+    }
+
+    .media-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .media-card {
+        padding: 8px;
+    }
+
+    .media-title {
+        font-size: 10px;
+    }
+
+    .media-file {
+        font-size: 8px;
+    }
+
+    .audio-entry {
+        padding: 12px;
+    }
+
+    .media-viewer {
+        padding: 15px;
+    }
+
+    .viewer-content img {
+        max-height: 75vh;
+    }
+
+    .viewer-close {
+        top: 12px;
+        right: 12px;
+
+        font-size: 25px;
+    }
+
+}
+
+
+/* =========================================
+   39. SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 380px) {
+
+    .media-heading {
+        font-size: 9px;
+        padding: 12px 9px;
+    }
+
+    .media-content {
+        padding: 10px;
+    }
+
+    .media-grid {
+        gap: 8px;
+    }
+
+    .media-card {
+        padding: 6px;
+    }
+
+}
+
+
+/* =========================================
+   SYSTEM NOTICE
+========================================= */
+
+.system-notice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 96%;
+    max-width: 1000px;
+
+    margin: 10px auto 25px;
+    padding: 15px;
+
+    background-color: #000000;
+
+    color: #ffffff;
+    text-align: center;
+}
+
+.system-notice-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 55px;
+    height: 55px;
+
+    margin-bottom: 8px;
+}
+
+.system-notice-icon img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+.system-notice h2 {
+    margin-bottom: 8px;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    color: #ffffff;
+}
+
+.system-notice p {
+    margin: 3px 0;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    color: #ffffff;
+}
+
+.system-notice strong {
+    color: #ffa100;
+    font-weight: bold;
+}

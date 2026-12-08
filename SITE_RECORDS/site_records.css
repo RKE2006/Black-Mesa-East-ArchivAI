@@ -1,0 +1,1110 @@
+
+/* =========================================
+   BLACK MESA EAST ARCHIVAL DATABASE
+   SITE RECORDS STYLESHEET
+========================================= */
+
+
+/* =========================================
+   1. GLOBAL RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Trebuchet MS", sans-serif;
+}
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #213eff;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+
+/* =========================================
+   2. MAIN PAGE CONTAINER
+========================================= */
+
+.database-panel {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    min-height: 100vh;
+
+    background-color: #213eff;
+}
+
+
+/* =========================================
+   3. SYSTEM INFORMATION
+========================================= */
+
+.system-info {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 2;
+
+    font-size: 10px;
+    line-height: 1.5;
+    font-weight: normal;
+}
+
+.system-info p {
+    margin-bottom: 2px;
+}
+
+
+/* =========================================
+   4. MAIN DATABASE CONTENT
+========================================= */
+
+.database-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    padding: 160px 20px 100px;
+
+    text-align: center;
+}
+
+/* =========================================
+   5. BLACK MESA EAST LOGO
+========================================= */
+
+.logo-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    margin: 10px 0 20px;
+}
+
+.black-mesa-logo {
+    display: block;
+
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+
+    object-fit: contain;
+}
+
+
+.page-icon {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 15px;
+}
+
+/* =========================================
+   6. SITE RECORDS HEADING
+========================================= */
+
+.personnel-heading {
+    width: 100%;
+    margin: 15px 0 20px;
+}
+
+.personnel-heading h1 {
+    font-size: clamp(20px, 4vw, 28px);
+    font-weight: normal;
+    line-height: 1.4;
+}
+
+.personnel-heading p {
+    margin-top: 12px;
+
+    font-size: 13px;
+    font-weight: normal;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   7. RETURN TO DATABASE BUTTON
+========================================= */
+
+.return-button {
+    display: inline-block;
+
+    padding: 12px 24px;
+    margin: 12px 0 25px;
+
+    border: 1px solid #ffffff;
+
+    background-color: #213eff;
+    color: #ffffff;
+
+    text-decoration: none;
+    text-align: center;
+
+    font-size: 13px;
+    font-weight: normal;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.return-button:hover,
+.return-button:focus-visible {
+    background-color: #ffffff;
+    color: #213eff;
+}
+
+.return-button:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
+}
+
+/* =========================================
+   8. SITE ARCHIVE
+========================================= */
+
+.site-archive {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 25px;
+
+    width: 100%;
+    max-width: 850px;
+
+    margin: 15px auto 25px;
+
+    text-align: left;
+}
+
+
+/* =========================================
+   9. SITE RECORD CONTAINERS
+========================================= */
+
+.site-record {
+    display: block;
+
+    width: 100%;
+    padding: 0;
+
+    border: 1px solid #ffffff;
+
+    background-color: #000000;
+    color: #ffffff;
+
+    transition: border-color 0.25s ease;
+}
+
+.site-record:hover {
+    border-color: #ff8c00;
+}
+
+.site-record[open] {
+    border-color: #ff8c00;
+}
+
+/* =========================================
+   10. FACILITY HEADINGS
+========================================= */
+
+/* CLICKABLE FACILITY HEADING */
+
+.facility-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+
+    width: 100%;
+    min-height: 60px;
+
+    padding: 15px 18px;
+
+    background-color: #000000;
+    color: #ffffff;
+
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.facility-heading::-webkit-details-marker {
+    display: none;
+}
+
+.facility-heading::marker {
+    content: "";
+}
+
+
+/* FACILITY HEADING HOVER */
+
+.facility-heading:hover {
+    background-color: #111111;
+}
+
+
+/* KEYBOARD ACCESSIBILITY */
+
+.facility-heading:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: -3px;
+}
+
+
+/* FACILITY NUMBER */
+
+.facility-number {
+    flex-shrink: 0;
+
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: normal;
+}
+
+
+/* FACILITY NAME */
+
+.facility-name {
+    flex: 1;
+    min-width: 0;
+
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: normal;
+    line-height: 1.5;
+
+    text-align: left;
+}
+
+
+/* EXPAND INDICATOR */
+
+.expand-indicator {
+    flex-shrink: 0;
+
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: normal;
+
+    text-align: right;
+
+    transition: color 0.25s ease;
+}
+
+
+/* EXPANDED FACILITY HEADING */
+
+.site-record[open] > .facility-heading {
+    border-bottom: 1px solid #ffffff;
+}
+
+.site-record[open] .expand-indicator {
+    color: #ff8c00;
+}
+
+
+.facility-name {
+    transition: color 0.25s ease;
+}
+
+.facility-heading:hover .facility-name {
+    color: #ff8c00;
+}
+
+/* =========================================
+   11. FACILITY CONTENT
+========================================= */
+
+.facility-content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 25px;
+
+    width: 100%;
+    padding: 20px;
+
+    background-color: #000000;
+    color: #ffffff;
+}
+
+
+/* =========================================
+   12. FACILITY SUMMARY
+========================================= */
+
+.facility-summary {
+    width: 100%;
+    padding: 18px;
+
+    border: 1px solid rgba(255,255,255,0.5);
+
+    background-color: #000000;
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: normal;
+    line-height: 1.7;
+}
+
+
+/* FACILITY SUMMARY HEADINGS */
+
+.facility-summary h3 {
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+
+    border-bottom: 1px solid #ffffff;
+
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: normal;
+    line-height: 1.5;
+}
+
+.facility-summary h3:not(:first-child) {
+    margin-top: 25px;
+}
+
+
+/* FACILITY SUMMARY TEXT */
+
+.facility-summary p {
+    margin-bottom: 7px;
+
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: normal;
+    line-height: 1.7;
+}
+
+.facility-summary p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   13. PHOTOGRAPHIC RECORDS
+========================================= */
+
+.facility-photo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    min-height: 120px;
+
+    margin-top: 12px;
+    padding: 20px;
+
+    border: 1px dashed rgba(255,255,255,0.5);
+
+    background-color: #111111;
+
+    text-align: center;
+}
+
+.facility-photo p {
+    margin: 0;
+
+    color: #aaaaaa;
+
+    font-size: 11px;
+    font-weight: normal;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   14. ARCHIVE CATEGORIES
+========================================= */
+
+.archive-category {
+    width: 100%;
+    margin-top: 5px;
+    padding: 18px;
+
+    border: 1px solid rgba(255,255,255,0.5);
+
+    background-color: #000000;
+    color: #ffffff;
+}
+
+
+/* =========================================
+   15. CATEGORY HEADINGS
+========================================= */
+
+.category-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+
+    width: 100%;
+
+    margin-bottom: 15px;
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid #ffffff;
+}
+
+
+/* CATEGORY TITLE */
+
+.category-heading h3 {
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: normal;
+    line-height: 1.5;
+}
+
+
+/* CATEGORY DESCRIPTION */
+
+.category-heading p {
+    flex-shrink: 0;
+
+    color: #ffffff;
+
+    font-size: 10px;
+    font-weight: normal;
+
+    text-align: right;
+}
+
+/* =========================================
+   16. ARCHIVE RECORD LIST
+========================================= */
+
+.archive-record-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    width: 100%;
+}
+
+
+/* STATIC ARCHIVE ENTRIES */
+
+.archive-record-list > p {
+    width: 100%;
+    padding: 12px;
+
+    border: 1px solid rgba(255,255,255,0.4);
+
+    background-color: #111111;
+    color: #ffffff;
+
+    font-size: 11px;
+    font-weight: normal;
+    line-height: 1.6;
+
+    text-align: center;
+}
+
+/* =========================================
+   17. COLLAPSING ARCHIVE RECORDS
+========================================= */
+
+
+/* MAIN RECORD CONTAINER */
+
+.archive-record {
+    display: block;
+
+    width: 100%;
+
+    border: 1px solid rgba(255,255,255,0.5);
+
+    background-color: #000000;
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: normal;
+    text-align: left;
+
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+
+/* CLICKABLE RECORD HEADING */
+
+.archive-record > summary {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+    min-height: 43px;
+
+    padding: 10px 14px;
+
+    background-color: #000000;
+    color: #ffffff;
+
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+/* REMOVE DEFAULT BROWSER ARROW */
+
+.archive-record > summary::-webkit-details-marker {
+    display: none;
+}
+
+.archive-record > summary::marker {
+    content: "";
+}
+
+
+/* RECORD HEADING HOVER */
+
+.archive-record > summary:hover {
+    background-color: #ff8c00;
+    color: #000000;
+}
+
+
+/* RECORD HEADING KEYBOARD ACCESSIBILITY */
+
+.archive-record > summary:focus-visible {
+    outline: 2px solid #ff8c00;
+    outline-offset: -3px;
+}
+
+
+/* EXPANDED RECORD */
+
+.archive-record[open] {
+    border-color: #ff8c00;
+}
+
+.archive-record[open] > summary {
+    border-bottom: 1px solid rgba(255,255,255,0.5);
+}
+
+
+/* RECORD INFORMATION */
+
+.archive-record > .record-content {
+    display: block;
+
+    width: 100%;
+    padding: 15px;
+
+    border-top: 0;
+
+    background-color: #080808;
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: normal;
+    line-height: 1.7;
+
+    cursor: default;
+}
+
+
+/* RECORD INFORMATION TEXT */
+
+.archive-record > .record-content p {
+    margin-bottom: 8px;
+
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: normal;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* RECORD INFORMATION HEADINGS */
+
+.archive-record > .record-content h4 {
+    margin: 18px 0 10px;
+    padding-bottom: 7px;
+
+    border-bottom: 1px solid rgba(255,255,255,0.5);
+
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: normal;
+    line-height: 1.5;
+}
+
+
+/* NESTED RECORD LISTS */
+
+.archive-record .archive-record-list {
+    margin-top: 10px;
+}
+
+
+/* NESTED RECORD SPACING */
+
+.archive-record .archive-record {
+    margin-top: 5px;
+}
+
+
+/* ENSURE NESTED RECORDS KEEP THEIR OWN BACKGROUNDS */
+
+.archive-record .archive-record > summary {
+    background-color: #000000;
+}
+
+.archive-record .archive-record > summary:hover {
+    background-color: #ff8c00;
+    color: #000000;
+}
+
+/* =========================================
+   18. FACILITY HOVER EFFECTS
+========================================= */
+
+.site-record:hover {
+    border-color: #ff8c00;
+}
+
+.site-record[open] {
+    border-color: #ff8c00;
+}
+
+.site-record[open] > .facility-heading {
+    border-bottom: 1px solid #ffffff;
+}
+
+.site-record[open] .expand-indicator {
+    color: #ff8c00;
+}
+
+/* =========================================
+   19. SYSTEM BACKUP INFORMATION
+========================================= */
+
+.backup-info {
+    position: absolute;
+
+    right: 15px;
+    bottom: 15px;
+
+    z-index: 2;
+
+    color: #ffffff;
+
+    text-align: right;
+
+    font-size: 10px;
+    font-weight: normal;
+    line-height: 1.5;
+}
+
+.backup-info p {
+    margin-bottom: 2px;
+}
+
+/* =========================================
+   20. CRT SCANLINES
+========================================= */
+
+body::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+    z-index: 999;
+
+    opacity: 0.16;
+
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(255,255,255,0.35) 0px,
+        rgba(255,255,255,0.35) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+
+    animation: tv-static 0.15s steps(4) infinite;
+}
+
+
+/* =========================================
+   21. CRT SCREEN VIGNETTE
+========================================= */
+
+body::after {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+    z-index: 1000;
+
+    background: radial-gradient(
+        ellipse at center,
+        transparent 40%,
+        rgba(0,0,0,0.15) 65%,
+        rgba(0,0,0,0.45) 100%
+    );
+}
+
+
+/* =========================================
+   22. CRT STATIC ANIMATION
+========================================= */
+
+@keyframes tv-static {
+
+    0% {
+        transform: translateY(0);
+    }
+
+    25% {
+        transform: translateY(1px);
+    }
+
+    50% {
+        transform: translateY(-1px);
+    }
+
+    75% {
+        transform: translateY(2px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   23. TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 800px) {
+
+    .database-content {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .site-archive {
+        max-width: 100%;
+    }
+
+    .facility-content {
+        padding: 16px;
+    }
+
+    .archive-category {
+        padding: 15px;
+    }
+
+}
+
+/* =========================================
+   24. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 0;
+    }
+
+    .database-panel {
+        width: 100%;
+    }
+
+
+    /* SYSTEM INFORMATION */
+
+    .system-info {
+        top: 12px;
+        left: 12px;
+
+        font-size: 9px;
+    }
+
+
+    /* MAIN CONTENT */
+
+    .database-content {
+        padding: 155px 12px 90px;
+    }
+
+
+    /* LOGO */
+
+    .black-mesa-logo {
+        max-width: 230px;
+    }
+
+
+    /* PAGE HEADING */
+
+    .personnel-heading h1 {
+        font-size: 20px;
+    }
+
+    .personnel-heading p {
+        font-size: 11px;
+    }
+
+
+    /* RETURN BUTTON */
+
+    .return-button {
+        width: 100%;
+
+        padding: 12px 8px;
+
+        font-size: 11px;
+    }
+
+
+    /* SITE ARCHIVE */
+
+    .site-archive {
+        gap: 15px;
+    }
+
+
+    /* FACILITY HEADINGS */
+
+    .facility-heading {
+        min-height: 58px;
+
+        padding: 12px 10px;
+
+        gap: 9px;
+    }
+
+    .facility-number {
+        font-size: 11px;
+    }
+
+    .facility-name {
+        font-size: 11px;
+    }
+
+    .expand-indicator {
+        font-size: 10px;
+    }
+
+
+    /* FACILITY CONTENT */
+
+    .facility-content {
+        padding: 12px;
+        gap: 18px;
+    }
+
+
+    /* FACILITY SUMMARY */
+
+    .facility-summary {
+        padding: 13px;
+    }
+
+    .facility-summary h3 {
+        font-size: 13px;
+    }
+
+    .facility-summary p {
+        font-size: 11px;
+    }
+
+
+    /* ARCHIVE CATEGORIES */
+
+    .archive-category {
+        padding: 12px;
+    }
+
+    .category-heading {
+        align-items: flex-start;
+        flex-direction: column;
+
+        gap: 5px;
+    }
+
+    .category-heading h3 {
+        font-size: 11px;
+    }
+
+    .category-heading p {
+        font-size: 9px;
+        text-align: left;
+    }
+
+
+    /* COLLAPSING RECORDS */
+
+    .archive-record > summary {
+        min-height: 43px;
+
+        padding: 11px 10px;
+
+        gap: 9px;
+    }
+
+    .archive-record > .record-content {
+        padding: 12px;
+    }
+
+    .archive-record > .record-content p {
+        font-size: 11px;
+    }
+
+    .archive-record > .record-content h4 {
+        font-size: 12px;
+    }
+
+
+    /* PHOTOGRAPHIC RECORDS */
+
+    .facility-photo {
+        min-height: 100px;
+        padding: 15px;
+    }
+
+
+    /* SYSTEM BACKUP */
+
+    .backup-info {
+        right: 10px;
+        bottom: 10px;
+
+        font-size: 8px;
+    }
+
+}
+
+/* =========================================
+   25. SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 380px) {
+
+    .database-content {
+        padding-left: 9px;
+        padding-right: 9px;
+    }
+
+    .facility-heading {
+        gap: 6px;
+        padding: 11px 8px;
+    }
+
+    .facility-name {
+        font-size: 10px;
+    }
+
+    .facility-number {
+        font-size: 10px;
+    }
+
+    .expand-indicator {
+        font-size: 9px;
+    }
+
+    .archive-category {
+        padding: 10px;
+    }
+
+    .archive-record > summary {
+        padding: 10px 8px;
+        gap: 7px;
+    }
+
+    .archive-record > .record-content {
+        padding: 10px;
+    }
+
+}
+
+/* =========================================
+   26. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+
+
+/*======== Photos for Sites =========*/
+
+.facility-photo {
+    padding: 15px;
+}
+
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.photo-gallery img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}

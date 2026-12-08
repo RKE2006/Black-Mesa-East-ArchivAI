@@ -1,0 +1,1385 @@
+/* =========================================
+   BLACK MESA EAST
+   EVENTS & INCIDENT LOGS
+   EVENT LOGS STYLESHEET
+========================================= */
+
+
+/* =========================================
+   1. PAGE STRUCTURE
+========================================= */
+
+html,
+body {
+    min-height: 100%;
+}
+
+.database-panel {
+    display: flex;
+    flex-direction: column;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    background-color: #213eff;
+}
+
+.database-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    flex: 1 0 auto;
+
+    width: 100%;
+
+    padding: 22vh 15px 45px;
+
+    text-align: center;
+}
+
+
+/* =========================================
+   2. ARCHIVE NOTICE
+========================================= */
+
+.archive-notice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 96%;
+    max-width: 1000px;
+
+    margin: 10px auto 25px;
+    padding: 15px;
+
+    background-color: #000000;
+
+    color: #ffffff;
+    text-align: center;
+}
+
+.archive-notice-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 55px;
+    height: 55px;
+
+    margin-bottom: 8px;
+}
+
+.archive-notice-icon img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+.archive-notice h2 {
+    margin-bottom: 8px;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    color: #ffffff;
+}
+
+.archive-notice p {
+    margin: 3px 0;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    color: #ffffff;
+}
+
+.archive-notice strong {
+    color: #ffa100;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   3. INCIDENT ARCHIVE
+========================================= */
+
+.incident-archive {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    max-width: 1000px;
+
+    margin: 5px auto 30px;
+
+    gap: 12px;
+}
+
+
+
+/* =========================================
+   4. COLLAPSIBLE INCIDENT ARCHIVE HEADING
+========================================= */
+
+/* MAIN ARCHIVE CONTAINER */
+
+.incident-archive {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    max-width: 1000px;
+
+    margin: 5px auto 30px;
+
+    gap: 12px;
+}
+
+/* COLLAPSIBLE BOX */
+
+details.incident-archive-heading {
+    display: block;
+
+    width: 90%;
+    max-width: 1000px;
+
+    margin: 5px auto 12px;
+    padding: 0;
+
+    box-sizing: border-box;
+
+    border: 1px solid #ffffff;
+    background: transparent;
+
+    color: #ffffff;
+
+    transition: border-color 0.2s ease;
+}
+
+/* CLICKABLE HEADING */
+
+details.incident-archive-heading > summary {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    min-height: 85px;
+
+    box-sizing: border-box;
+
+    padding: 14px 18px;
+
+    cursor: pointer;
+    list-style: none;
+
+    background: transparent;
+
+    color: #ffffff;
+
+    text-align: center;
+
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+/* REMOVE DEFAULT ARROW */
+
+details.incident-archive-heading > summary::-webkit-details-marker {
+    display: none;
+}
+
+details.incident-archive-heading > summary::marker {
+    content: "";
+}
+
+/* HEADING TEXT */
+
+details.incident-archive-heading > summary h2 {
+    margin: 0;
+
+    font-size: clamp(16px, 3vw, 21px);
+    font-weight: bold;
+    line-height: 1.5;
+
+    color: inherit;
+}
+
+/* DOWNWARD ARROW */
+
+details.incident-archive-heading > summary::after {
+    content: "▼";
+
+    display: block;
+
+    margin-top: 7px;
+
+    color: #ffffff;
+
+    font-size: 13px;
+
+    transition:
+        transform 0.25s ease,
+        color 0.2s ease;
+}
+
+/* OPEN ARROW */
+
+details.incident-archive-heading[open] > summary::after {
+    transform: rotate(180deg);
+}
+
+/* HOVER */
+
+details.incident-archive-heading:hover {
+    border-color: #ffa100;
+}
+
+details.incident-archive-heading > summary:hover {
+    color: #ffa100;
+}
+
+details.incident-archive-heading > summary:hover::after {
+    color: #ffa100;
+}
+
+/* OPEN STATE */
+
+details.incident-archive-heading[open] {
+    border-color: #ffa100;
+}
+
+details.incident-archive-heading[open] > summary {
+    color: #ffa100;
+}
+
+/* KEYBOARD FOCUS */
+
+details.incident-archive-heading > summary:focus-visible {
+    outline: 2px solid #ffa100;
+    outline-offset: -3px;
+}
+
+
+/* =========================================
+   INCIDENT REPORT CONTENT
+========================================= */
+
+details.incident-archive-heading > .incident-summary-content {
+    display: block;
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    margin: 0;
+    padding: 25px 30px;
+
+    background-color: #000000;
+
+    border-top: 1px solid #444444;
+
+    color: #ffffff;
+
+    text-align: left;
+
+    animation: archiveReveal 0.3s ease;
+}
+
+/* REPORT HEADER */
+
+.incident-summary-header {
+    margin-bottom: 22px;
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid #444444;
+
+    text-align: center;
+}
+
+.incident-summary-header p {
+    margin: 4px 0;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    color: #ffffff;
+}
+
+.incident-summary-header h3 {
+    margin: 14px 0 0;
+
+    font-size: 17px;
+    line-height: 1.5;
+
+    color: #ffa100;
+}
+
+/* INCIDENT METADATA */
+
+.incident-summary-metadata {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    margin-bottom: 25px;
+    padding: 15px;
+
+    background-color: #111111;
+
+    border: 1px solid #333333;
+}
+
+.incident-summary-metadata p {
+    margin: 0;
+
+    font-size: 12px;
+    line-height: 1.7;
+
+    color: #ffffff;
+
+    overflow-wrap: anywhere;
+}
+
+.incident-summary-metadata strong {
+    color: #ffa100;
+}
+
+/* INCIDENT REPORT */
+
+.incident-summary-report {
+    margin-bottom: 25px;
+}
+
+.incident-summary-report h4,
+.incident-summary-final h4 {
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+
+    border-bottom: 1px solid #444444;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    color: #ffa100;
+}
+
+.incident-summary-report p {
+    margin: 0 0 15px;
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    color: #ffffff;
+}
+
+.incident-summary-report p:last-child {
+    margin-bottom: 0;
+}
+
+/* FINAL STATUS */
+
+.incident-summary-final {
+    margin-top: 20px;
+    padding: 15px;
+
+    background-color: #111111;
+
+    border: 1px solid #444444;
+}
+
+.incident-summary-final h4 {
+    margin-top: 0;
+}
+
+.incident-summary-final p {
+    margin: 8px 0;
+
+    font-size: 12px;
+    line-height: 1.7;
+
+    color: #ffffff;
+}
+
+.incident-summary-final strong {
+    color: #ffa100;
+}
+
+/* EXPANSION ANIMATION */
+
+@keyframes archiveReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+    MOBILE INCIDENT REPORT
+========================================= */
+
+@media (max-width: 600px) {
+
+    details.incident-archive-heading {
+        width: 100%;
+    }
+
+    details.incident-archive-heading > summary {
+        min-height: 78px;
+        padding: 12px;
+    }
+
+    details.incident-archive-heading > summary h2 {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    details.incident-archive-heading > .incident-summary-content {
+        padding: 17px 13px;
+    }
+
+    .incident-summary-header {
+        margin-bottom: 17px;
+        padding-bottom: 12px;
+    }
+
+    .incident-summary-header p {
+        font-size: 10px;
+    }
+
+    .incident-summary-header h3 {
+        font-size: 14px;
+    }
+
+    .incident-summary-metadata {
+        padding: 11px;
+        gap: 7px;
+    }
+
+    .incident-summary-metadata p {
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .incident-summary-report h4,
+    .incident-summary-final h4 {
+        font-size: 13px;
+    }
+
+    .incident-summary-report p {
+        font-size: 12px;
+        line-height: 1.8;
+        margin-bottom: 13px;
+    }
+
+    .incident-summary-final {
+        padding: 12px;
+    }
+
+    .incident-summary-final p {
+        font-size: 11px;
+    }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 380px) {
+
+    details.incident-archive-heading > summary h2 {
+        font-size: 13px;
+    }
+
+    details.incident-archive-heading > .incident-summary-content {
+        padding: 14px 10px;
+    }
+
+    .incident-summary-metadata p {
+        font-size: 10px;
+    }
+
+    .incident-summary-report p {
+        font-size: 11px;
+    }
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    details.incident-archive-heading,
+    details.incident-archive-heading > summary,
+    details.incident-archive-heading > summary::after {
+        transition: none;
+    }
+
+    .incident-summary-content {
+        animation: none;
+    }
+}
+
+
+
+/* =========================================
+   5. ACT CONTAINERS
+========================================= */
+
+.incident-act-group {
+    display: flex;
+    flex-direction: column;
+
+    width: 94%;
+
+    padding: 12px;
+
+    gap: 8px;
+
+    background-color: #000000;
+
+    border: 1px solid #333333;
+
+    transition: border-color 0.2s ease;
+}
+
+.incident-act-group:hover {
+    border-color: #ffa100;
+}
+
+
+/* =========================================
+   6. ACT INFORMATION
+========================================= */
+
+.incident-act-heading {
+    padding: 8px 6px;
+
+    border-bottom: 1px solid #444444;
+}
+
+.incident-act-heading h3 {
+    margin-bottom: 5px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    color: #ffffff;
+}
+
+.incident-act-heading p {
+    margin-top: 3px;
+
+    font-size: 12px;
+
+    color: #ffffff;
+}
+
+.incident-act-heading .incident-log-status {
+    font-weight: bold;
+}
+
+
+/* =========================================
+   7. RECORD BUTTONS
+========================================= */
+
+.incident-record-button {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-height: 48px;
+
+    padding: 10px 12px;
+
+    gap: 12px;
+
+    background-color: #000000;
+
+    border: 1px solid transparent;
+
+    color: #ffffff;
+
+    text-align: left;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+
+/* RECORD INFORMATION */
+
+.incident-record-information {
+    flex: 1;
+    min-width: 0;
+}
+
+.incident-record-information h4 {
+    font-family: "Trebuchet MS", sans-serif;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    color: #ffffff;
+
+    transition: color 0.2s ease;
+}
+
+.incident-record-information p {
+    margin-top: 3px;
+
+    font-size: 11px;
+
+    color: #cccccc;
+
+    transition: color 0.2s ease;
+}
+
+
+/* RECORD ARROW */
+
+.incident-record-arrow {
+    flex-shrink: 0;
+
+    margin-right: 5px;
+
+    font-size: 19px;
+    font-weight: bold;
+
+    color: #ffa100;
+
+    opacity: 0;
+
+    transform: translateX(-5px);
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+/* RECORD HOVER */
+
+.incident-record-button:hover {
+    border-color: #ffa100;
+
+    background-color: #171000;
+}
+
+.incident-record-button:hover h4,
+.incident-record-button:hover p {
+    color: #ffa100;
+}
+
+.incident-record-button:hover .incident-record-arrow {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+
+/* RECORD FOCUS */
+
+.incident-record-button:focus-visible {
+    border-color: #ffa100;
+
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+.incident-record-button:focus-visible h4,
+.incident-record-button:focus-visible p {
+    color: #ffa100;
+}
+
+.incident-record-button:focus-visible .incident-record-arrow {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+
+/* RECORD ACTIVE */
+
+.incident-record-button:active {
+    background-color: #302000;
+    border-color: #ffa100;
+}
+
+
+/* =========================================
+   8. MAIN ACT BUTTONS
+   MAIN ARCHIVE PAGE
+========================================= */
+
+.incident-log-button {
+    display: flex;
+    align-items: center;
+
+    width: 94%;
+    min-height: 75px;
+
+    padding: 10px 14px;
+
+    gap: 16px;
+
+    background-color: #000000;
+
+    border: 1px solid #333333;
+
+    color: #ffffff;
+
+    text-align: left;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+
+/* ACT ICON */
+
+.incident-log-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    width: 62px;
+    height: 62px;
+}
+
+.incident-log-icon img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+
+/* ACT INFORMATION */
+
+.incident-log-information {
+    flex: 1;
+    min-width: 0;
+}
+
+.incident-log-information h3 {
+    margin-bottom: 3px;
+
+    font-family: "Trebuchet MS", sans-serif;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    color: #ffffff;
+
+    transition: color 0.2s ease;
+}
+
+.incident-log-information p {
+    margin-top: 3px;
+
+    font-family: "Trebuchet MS", sans-serif;
+
+    font-size: 13px;
+
+    color: #ffffff;
+
+    transition: color 0.2s ease;
+}
+
+.incident-log-information .incident-log-status {
+    font-weight: bold;
+}
+
+
+/* ACT ARROW */
+
+.incident-log-arrow {
+    flex-shrink: 0;
+
+    margin-right: 8px;
+
+    font-size: 23px;
+    font-weight: bold;
+
+    color: #ffa100;
+
+    opacity: 0;
+
+    transform: translateX(-5px);
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+/* ACT HOVER */
+
+.incident-log-button:hover {
+    border-color: #ffa100;
+    background-color: #000000;
+}
+
+.incident-log-button:hover h3,
+.incident-log-button:hover p {
+    color: #ffa100;
+}
+
+.incident-log-button:hover .incident-log-arrow {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+
+/* ACT FOCUS */
+
+.incident-log-button:focus-visible {
+    border-color: #ffa100;
+
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+}
+
+.incident-log-button:focus-visible h3,
+.incident-log-button:focus-visible p {
+    color: #ffa100;
+}
+
+.incident-log-button:focus-visible .incident-log-arrow {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+
+/* =========================================
+   9. BACKUP INFORMATION / FOOTER
+========================================= */
+
+.backup-info {
+    position: static;
+
+    flex-shrink: 0;
+
+    width: 100%;
+
+    margin-top: auto;
+
+    padding: 18px 25px;
+
+    /* MATCH THE GLOBAL PAGE BACKGROUND */
+    background-color: transparent;
+
+    border: none;
+
+    color: #ffffff;
+
+    text-align: right;
+
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   10. TABLET RESPONSIVENESS
+   800px AND BELOW
+========================================= */
+
+@media (max-width: 800px) {
+
+    .database-content {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .archive-notice {
+        width: 100%;
+        max-width: 650px;
+    }
+
+    .incident-archive {
+        max-width: 650px;
+    }
+
+    .incident-archive-heading {
+        width: 100%;
+    }
+
+    .incident-log-button,
+    .incident-act-group {
+        width: 100%;
+    }
+}
+
+
+/* =========================================
+   11. MOBILE RESPONSIVENESS
+   600px AND BELOW
+========================================= */
+
+@media (max-width: 600px) {
+
+    /* SYSTEM INFORMATION */
+
+    .system-info {
+        position: relative;
+
+        top: auto;
+        left: auto;
+
+        padding: 15px;
+
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+
+    /* MAIN CONTENT */
+
+    .database-content {
+        width: 100%;
+
+        padding: 25px 16px 35px;
+    }
+
+
+    /* LOGO */
+
+    .logo-section {
+        margin: 10px 0 20px;
+    }
+
+    .black-mesa-logo {
+        width: 100%;
+        max-width: 240px;
+    }
+
+
+    /* PAGE HEADING */
+
+    .personnel-heading {
+        margin: 15px 0 20px;
+    }
+
+    .personnel-heading h1 {
+        font-size: 21px;
+    }
+
+    .personnel-heading p {
+        font-size: 13px;
+    }
+
+
+    /* RETURN BUTTON */
+
+    .return-button {
+        width: 100%;
+        max-width: 350px;
+
+        padding: 17px 12px;
+
+        font-size: 15px;
+    }
+
+
+    /* ARCHIVE NOTICE */
+
+    .archive-notice {
+        width: 100%;
+
+        margin: 10px auto 20px;
+
+        padding: 14px 10px;
+    }
+
+    .archive-notice-icon {
+        width: 45px;
+        height: 45px;
+    }
+
+    .archive-notice h2 {
+        font-size: 13px;
+    }
+
+    .archive-notice p {
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+
+    /* INCIDENT ARCHIVE */
+
+    .incident-archive {
+        width: 100%;
+
+        margin: 15px auto 25px;
+
+        gap: 10px;
+    }
+
+    .incident-archive-heading {
+        width: 100%;
+
+        padding: 12px 8px;
+    }
+
+    .incident-archive-heading h2 {
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    
+
+
+    /* ACT CONTAINERS */
+
+    .incident-act-group {
+        width: 100%;
+
+        padding: 9px;
+
+        gap: 6px;
+    }
+
+    .incident-act-heading {
+        padding: 8px 5px;
+    }
+
+    .incident-act-heading h3 {
+        font-size: 13px;
+    }
+
+
+    /* RECORD BUTTONS */
+
+    .incident-record-button {
+        min-height: 45px;
+
+        padding: 9px;
+
+        gap: 8px;
+    }
+
+    .incident-record-information h4 {
+        font-size: 12px;
+    }
+
+    .incident-record-information p {
+        font-size: 10px;
+    }
+
+    .incident-record-arrow {
+        opacity: 1;
+        transform: translateX(0);
+
+        font-size: 17px;
+    }
+
+
+    /* MAIN ACT BUTTONS */
+
+    .incident-log-button {
+        width: 100%;
+
+        min-height: 75px;
+
+        gap: 10px;
+
+        padding: 10px;
+    }
+
+    .incident-log-icon {
+        width: 45px;
+        height: 45px;
+    }
+
+    .incident-log-information h3 {
+        font-size: 13px;
+        line-height: 1.5;
+
+        overflow-wrap: anywhere;
+    }
+
+    .incident-log-information p {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .incident-log-arrow {
+        opacity: 1;
+        transform: translateX(0);
+
+        font-size: 19px;
+
+        margin-right: 2px;
+    }
+
+
+    /* FOOTER */
+
+    .backup-info {
+        position: static;
+
+        width: 100%;
+
+        margin-top: auto;
+
+        padding: 15px 16px;
+
+        background-color: transparent;
+
+        border: none;
+
+        text-align: right;
+
+        font-size: 10px;
+    }
+
+}
+
+
+/* =========================================
+   12. SMALL PHONE RESPONSIVENESS
+   380px AND BELOW
+========================================= */
+
+@media (max-width: 380px) {
+
+    .database-content {
+        padding: 20px 12px 30px;
+    }
+
+    .black-mesa-logo {
+        max-width: 210px;
+    }
+
+    .personnel-heading h1 {
+        font-size: 18px;
+    }
+
+    .archive-notice {
+        padding: 12px 8px;
+    }
+
+    .archive-notice p {
+        font-size: 10px;
+    }
+
+    .incident-archive-heading h2 {
+        font-size: 13px;
+    }
+
+    .incident-act-group {
+        padding: 7px;
+    }
+
+    .incident-act-heading h3 {
+        font-size: 12px;
+    }
+
+    .incident-record-button {
+        padding: 8px;
+        gap: 7px;
+    }
+
+    .incident-record-information h4 {
+        font-size: 11px;
+    }
+
+    .incident-record-information p {
+        font-size: 10px;
+    }
+
+    .incident-log-button {
+        min-height: 70px;
+
+        gap: 8px;
+
+        padding: 8px;
+    }
+
+    .incident-log-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .incident-log-information h3 {
+        font-size: 11px;
+    }
+
+    .incident-log-information p {
+        font-size: 10px;
+    }
+
+    .incident-log-arrow {
+        font-size: 17px;
+    }
+
+    .backup-info {
+        padding: 12px;
+        font-size: 9px;
+    }
+}
+
+
+/* =========================================
+   13. LANDSCAPE PHONE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 900px) and (orientation: landscape) {
+
+    .system-info {
+        position: relative;
+
+        top: auto;
+        left: auto;
+
+        padding: 12px 15px;
+    }
+
+    .database-content {
+        padding-top: 20px;
+    }
+
+    .black-mesa-logo {
+        max-width: 200px;
+    }
+
+    .backup-info {
+        position: static;
+
+        margin-top: auto;
+
+        padding: 15px;
+    }
+}
+
+
+/* =========================================
+   14. TOUCHSCREEN INTERACTION
+========================================= */
+
+@media (hover: none) {
+
+    .incident-log-arrow,
+    .incident-record-arrow {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* =========================================
+   15. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .incident-log-button,
+    .incident-record-button,
+    .incident-act-group,
+    .incident-log-information h3,
+    .incident-log-information p,
+    .incident-record-information h4,
+    .incident-record-information p,
+    .incident-record-arrow,
+    .incident-log-arrow {
+        transition: none;
+    }
+}
+
+
+/* ============================================================
+   AUTOMATIC CHARACTER NAME HIGHLIGHTING
+   ============================================================ */
+
+/* DARNOLD */
+.event-log .darnold-name {
+    font-family: "Terminal Grotesque", sans-serif;
+    font-weight: 400;
+    color: #F1650D;
+    text-shadow:
+        2px 2px 2px #000000,
+        0 0 3px rgba(0, 0, 0, 0.65);
+}
+
+/* G-MAN */
+.event-log .gman-name {
+    font-family: Arial, sans-serif;
+    font-weight: 400;
+    color: #000000;
+    text-shadow:
+        0 0 3px #FFFFFF,
+        0 0 6px #FFFFFF,
+        0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+/* DEVIL GUN MODE */
+.event-log .devil-gun-mode-name {
+    font-family: "DPComic", sans-serif;
+    font-weight: 400;
+    color: #FF0000;
+    text-shadow:
+        2px 2px 2px #000000,
+        0 0 4px rgba(0, 0, 0, 0.65);
+}
+
+/* RADIO */
+.event-log .radio-name {
+    font-family: "Unispace", monospace;
+    font-weight: 700;
+    color: #38423A;
+    text-shadow:
+        0 0 3px #15840C,
+        0 0 8px #15840C,
+        0 0 2px #15840C;
+}
+
+/* VOX */
+.event-log .vox-name {
+    font-family: "Ticking Timebomb BB", sans-serif;
+    font-weight: 400;
+    color: #FF0000;
+    text-shadow:
+        2px 2px 2px #000000,
+        0 0 4px rgba(0, 0, 0, 0.65);
+}
+
+/*============================================================
+   CONTACT FORM BUTTON ICONS
+   ============================================================ */
+   .button-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    margin-right: 10px;
+    vertical-align: middle;
+}

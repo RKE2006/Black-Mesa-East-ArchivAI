@@ -1,0 +1,181 @@
+ <link rel="stylesheet" href="media.css">
+<!-- ==================================================
+     SECURITY / VIDEO SUPPLEMENT
+================================================== -->
+
+<section class="security-footage">
+
+    <h4>SECURITY FOOTAGE</h4>
+
+    <div class="media-metadata">
+        <p><strong>CAMERA:</strong> E-04</p>
+        <p><strong>LOCATION:</strong> FACILITY TRANSPORTATION SYSTEM</p>
+        <p><strong>SUBJECTS:</strong> GORDON FREEMAN / BENREY</p>
+        <p><strong>TIME:</strong> ██:██:██</p>
+    </div>
+
+    <div class="media-display">
+
+        <video controls preload="metadata">
+            <source src="media/video/recording-01.mp4"
+                    type="video/mp4">
+            YOUR BROWSER DOES NOT SUPPORT VIDEO PLAYBACK.
+        </video>
+
+    </div>
+
+    <div class="media-status">
+        <p>[ VIDEO SUPPLEMENT ]</p>
+        <p>FRAME RECOVERED.</p>
+        <p>IMAGE QUALITY: 82%</p>
+    </div>
+
+    <figcaption>
+        FIGURE 01 — RECOVERED PERSONNEL ARRIVAL FOOTAGE
+    </figcaption>
+
+</section>
+
+
+For a missing video, simply replace the <video> element with:
+
+<div class="photo-placeholder">
+    <p class="placeholder-label">[ VIDEO NOT RECOVERED ]</p>
+    <p>RECORDING: INCOMPLETE</p>
+</div>
+
+
+
+<!-- ==================================================
+     PHOTO SUPPLEMENT
+================================================== -->
+
+<section class="photo-supplement">
+
+    <h4>LABORATORY PHOTOGRAPH</h4>
+
+    <div class="media-metadata">
+        <p><strong>LOCATION:</strong> ANOMALOUS MATERIALS LABORATORY</p>
+        <p><strong>CAMERA:</strong> AM-03</p>
+        <p><strong>TIME:</strong> ██:██:██</p>
+        <p><strong>STATUS:</strong> RECOVERED</p>
+    </div>
+
+    <figure class="media-display">
+
+        <img
+            src="media/images/laboratory-01.jpg"
+            alt="Recovered laboratory photograph"
+            loading="lazy">
+
+        <figcaption>
+            FIGURE 02 — ANTI-MASS SPECTROMETER PREPARATION
+        </figcaption>
+
+    </figure>
+
+    <div class="media-status">
+        <p>[ PHOTO SUPPLEMENT ]</p>
+        <p>LABORATORY FRAME RECOVERED.</p>
+        <p>IMAGE QUALITY: UNVERIFIED</p>
+    </div>
+
+</section>
+
+<div class="photo-placeholder">
+    <p class="placeholder-label">[ IMAGE NOT RECOVERED ]</p>
+    <p>PHOTOGRAPHIC DATA UNAVAILABLE.</p>
+    <p>FILE INTEGRITY: UNVERIFIED</p>
+</div>
+
+
+<!-- ==================================================
+     AUDIO SUPPLEMENT
+================================================== -->
+
+<section class="audio-supplement">
+
+    <h4>EXPERIMENTAL RECORDING</h4>
+
+    <div class="media-metadata">
+        <p><strong>RECORDING:</strong> AM-01</p>
+        <p><strong>LOCATION:</strong> ANOMALOUS MATERIALS LABORATORY</p>
+        <p><strong>SUBJECT:</strong> GORDON FREEMAN</p>
+        <p><strong>TIME:</strong> ██:██:██</p>
+        <p><strong>STATUS:</strong> PARTIALLY RECOVERED</p>
+    </div>
+
+    <div class="audio-player" data-audio-player>
+
+        <audio preload="metadata">
+            <source
+                src="media/audio/recording-01.mp3"
+                type="audio/mpeg">
+        </audio>
+
+        <div class="audio-player-header">
+            <span>BLACK MESA EAST — AUDIO ARCHIVE</span>
+            <span class="audio-status">STANDBY</span>
+        </div>
+
+        <div class="audio-player-controls">
+
+            <button
+                class="audio-play-button"
+                type="button"
+                aria-label="Play recording">
+                ▶
+            </button>
+
+            <div class="audio-track">
+
+                <p class="audio-track-title">
+                    RECOVERED AUDIO — AM-01
+                </p>
+
+                <input
+                    class="audio-progress"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="0"
+                    step="0.1"
+                    aria-label="Recording progress">
+
+                <div class="audio-time">
+                    <span class="audio-current-time">00:00</span>
+                    <span class="audio-duration">00:00</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="audio-player-footer">
+            <span>RECORDING: AM-01</span>
+            <span>ARCHIVE STATUS: RESTRICTED</span>
+        </div>
+
+    </div>
+
+    <div class="media-status">
+        <p>[ AUDIO SUPPLEMENT ]</p>
+        <p>RECORDING PARTIALLY RECOVERED.</p>
+        <p>AUDIO SYNCHRONIZATION: UNVERIFIED</p>
+    </div>
+
+    <div class="audio-transcript">
+
+        <p class="record-label">RECOVERED TRANSCRIPT</p>
+
+        <p>
+            [ AUDIO TRANSCRIPTION NOT AVAILABLE ]
+        </p>
+
+    </div>
+
+    <p class="audio-caption">
+        FIGURE 03 — AUDIO RECORDING OF THE INITIAL RESONANCE CASCADE EVENT
+    </p>
+
+</section>

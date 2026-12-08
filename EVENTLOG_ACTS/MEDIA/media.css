@@ -1,0 +1,445 @@
+
+/* ============================================================
+   BLACK MESA EAST
+   UNIVERSAL MEDIA COMPONENTS
+   ACTS 01–04
+   ============================================================ */
+
+
+/* ============================================================
+   SECTION 48 — MEDIA METADATA
+   ============================================================ */
+
+.media-metadata {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    width: 100%;
+    margin-bottom: 15px;
+
+    font-family: var(--archive-font);
+    font-size: 11px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+.media-metadata p {
+    margin: 0 !important;
+    color: var(--terminal-grey);
+    text-align: left !important;
+}
+
+.media-metadata strong {
+    color: var(--mesa-orange);
+    font-weight: normal;
+}
+
+
+/* ============================================================
+   SECTION 49 — MEDIA DISPLAY
+   VIDEO AND PHOTOGRAPH
+   ============================================================ */
+
+.media-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+    margin: 15px 0;
+}
+
+.media-display img,
+.media-display video {
+    display: block;
+
+    width: 100%;
+    max-width: 600px;
+    max-height: 450px;
+
+    height: auto;
+
+    margin: 0 auto;
+
+    border: 1px solid #555555;
+
+    background: #030303;
+
+    object-fit: contain;
+}
+
+.media-display img {
+    filter: grayscale(100%) contrast(1.1);
+}
+
+.media-display video {
+    filter: grayscale(100%) contrast(1.05);
+}
+
+
+/* ============================================================
+   SECTION 50 — MEDIA STATUS
+   ============================================================ */
+
+.media-status {
+    width: 100%;
+
+    margin: 15px 0;
+    padding: 10px;
+
+    border: 1px solid var(--terminal-soft-border);
+
+    background: rgba(255, 255, 255, 0.015);
+}
+
+.media-status p {
+    margin: 4px 0 !important;
+
+    font-family: var(--archive-font);
+    font-size: 10px;
+    line-height: 1.7;
+
+    color: var(--terminal-grey);
+
+    text-align: left !important;
+}
+
+.media-status p:first-child {
+    color: var(--mesa-orange);
+    letter-spacing: 1px;
+}
+
+
+/* ============================================================
+   SECTION 51 — MEDIA CAPTIONS
+   ============================================================ */
+
+.security-footage .media-display figcaption,
+.photo-supplement .media-display figcaption,
+.audio-caption {
+    display: block;
+
+    width: 100%;
+
+    margin-top: 12px;
+    padding-top: 10px;
+
+    border-top: 1px solid var(--terminal-soft-border);
+
+    font-family: var(--archive-font);
+    font-size: 10px;
+    line-height: 1.7;
+
+    color: var(--mesa-orange);
+
+    text-align: left;
+}
+
+
+/* ============================================================
+   SECTION 52 — AUDIO SUPPLEMENT
+   ============================================================ */
+
+.audio-supplement {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    width: 100%;
+
+    margin: 20px 0;
+    padding: 15px;
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+
+    background: #080808;
+
+    text-align: left;
+}
+
+.audio-supplement h4 {
+    width: 100%;
+
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+
+    border-bottom: 1px solid var(--terminal-orange-border);
+
+    font-family: var(--archive-font);
+    font-size: 12px;
+    font-weight: normal;
+
+    color: var(--mesa-orange);
+}
+
+
+/* ============================================================
+   SECTION 53 — AUDIO PLAYER CONTAINER
+   ============================================================ */
+
+.audio-player {
+    width: 100%;
+    margin: 12px 0;
+
+    border: 1px solid var(--terminal-border);
+
+    background: #030303;
+
+    color: var(--terminal-white);
+}
+
+
+/* ============================================================
+   SECTION 54 — AUDIO PLAYER HEADER
+   ============================================================ */
+
+.audio-player-header,
+.audio-player-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    padding: 10px 12px;
+
+    font-family: var(--archive-font);
+    font-size: 9px;
+    letter-spacing: 0.5px;
+
+    color: var(--terminal-grey);
+}
+
+.audio-player-header {
+    border-bottom: 1px solid var(--terminal-soft-border);
+}
+
+.audio-player-footer {
+    border-top: 1px solid var(--terminal-soft-border);
+}
+
+.audio-status {
+    color: var(--mesa-orange);
+}
+
+
+/* ============================================================
+   SECTION 55 — AUDIO CONTROLS
+   ============================================================ */
+
+.audio-player-controls {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 18px 12px;
+}
+
+.audio-play-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid var(--terminal-orange-border);
+
+    background: #080808;
+
+    color: var(--mesa-orange);
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.audio-play-button:hover,
+.audio-play-button:focus-visible {
+    background: var(--mesa-orange);
+
+    color: #000000;
+
+    box-shadow: 0 0 10px rgba(255, 161, 0, 0.3);
+
+    outline: none;
+}
+
+.audio-play-button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+
+/* ============================================================
+   SECTION 56 — AUDIO TRACK
+   ============================================================ */
+
+.audio-track {
+    flex: 1;
+    min-width: 0;
+}
+
+.audio-track-title {
+    margin: 0 0 10px !important;
+
+    font-family: var(--archive-font);
+    font-size: 10px;
+
+    color: var(--terminal-white);
+
+    text-align: left !important;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   SECTION 57 — AUDIO PROGRESS BAR
+   ============================================================ */
+
+.audio-progress {
+    display: block;
+
+    width: 100%;
+    height: 4px;
+
+    margin: 8px 0;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    border: none;
+
+    background: #444444;
+
+    cursor: pointer;
+}
+
+.audio-progress::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 10px;
+    height: 10px;
+
+    border-radius: 0;
+
+    background: var(--mesa-orange);
+}
+
+.audio-progress::-moz-range-thumb {
+    width: 10px;
+    height: 10px;
+
+    border: none;
+    border-radius: 0;
+
+    background: var(--mesa-orange);
+}
+
+.audio-progress:focus-visible {
+    outline: 1px solid var(--mesa-orange);
+    outline-offset: 4px;
+}
+
+
+/* ============================================================
+   SECTION 58 — AUDIO TIMESTAMPS
+   ============================================================ */
+
+.audio-time {
+    display: flex;
+    justify-content: space-between;
+
+    font-family: var(--archive-font);
+    font-size: 9px;
+
+    color: var(--terminal-grey);
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ============================================================
+   SECTION 59 — AUDIO TRANSCRIPT
+   ============================================================ */
+
+.audio-transcript {
+    width: 100%;
+
+    margin: 15px 0;
+    padding: 12px;
+
+    border: 1px dashed var(--terminal-soft-border);
+
+    background: #030303;
+}
+
+.audio-transcript p {
+    margin: 6px 0 !important;
+
+    font-size: 11px;
+    line-height: 1.7;
+
+    color: var(--terminal-grey);
+
+    text-align: left !important;
+}
+
+
+/* ============================================================
+   SECTION 60 — MEDIA MOBILE ADJUSTMENTS
+   ============================================================ */
+
+@media (max-width: 600px) {
+
+    .media-metadata {
+        font-size: 10px;
+    }
+
+    .media-display img,
+    .media-display video {
+        max-height: 350px;
+    }
+
+    .audio-supplement {
+        padding: 10px;
+    }
+
+    .audio-player-controls {
+        gap: 10px;
+        padding: 14px 8px;
+    }
+
+    .audio-play-button {
+        width: 38px;
+        height: 38px;
+    }
+
+    .audio-player-header,
+    .audio-player-footer {
+        font-size: 8px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .audio-play-button {
+        transition: none;
+    }
+
+}

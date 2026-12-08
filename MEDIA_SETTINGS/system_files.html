@@ -1,0 +1,537 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <meta name="theme-color" content="#000000">
+        <meta name="description" content="Black Mesa East archival system files and compromised system parameters.">
+
+        <title>System Files | Black Mesa East</title>
+
+        <link rel="icon" type="image/png" href="../images/Flavicon_BME.png">
+        <link rel="stylesheet" href="system_files.css">
+    </head>
+
+    <body>
+
+        <!-- =========================================
+            CRT VISUAL EFFECTS
+        ========================================== -->
+
+        <div class="crt-vignette" aria-hidden="true"></div>
+        <div class="crt-static" aria-hidden="true"></div>
+        <div class="crt-scanlines" aria-hidden="true"></div>
+
+
+        <!-- =========================================
+            MAIN DATABASE PANEL
+        ========================================== -->
+
+        <main class="database-panel">
+
+            <!-- SYSTEM INFORMATION -->
+
+            <header class="system-info" aria-label="Terminal information">
+
+                <p>BLACK MESA RESEARCH FACILITY</p>
+                <p>EAST LABORATORY - SYSTEM SETTINGS</p>
+                <p>FACILITY: EAST LAB</p>
+                <p>TERMINAL: E-LAB-ARCH-01</p>
+                <p>USER: GUEST</p>
+                <p>SECURITY LEVEL: PUBLIC</p>
+                <p>SYSTEM STATUS: ONLINE</p>
+
+            </header>
+
+            <div class="database-content">
+
+
+                <!-- LOGO -->
+
+                <div class="logo-section">
+
+                    <img
+                        src="../images/ICONS/ICON_SETTINGS.png"
+                        alt="Black Mesa East System Settings Icon"
+                        class="page-icon"
+                    >
+
+                </div>
+
+                <section class="system-heading">
+
+                    <h1>[ SYSTEM FILES ]</h1>
+
+                    <p>
+                        System parameters, archived utilities, and other
+                        miscellaneous files found within the database.
+                    </p>
+
+                    <a href="../index.html" class="return-button">
+                        RETURN TO MAIN DATABASE
+                    </a>
+
+                </section>
+
+
+                <!-- =========================================
+                    SYSTEM TAMPERING WARNING
+                ========================================== -->
+
+                <section
+                    class="system-tampering-warning"
+                    aria-labelledby="tampering-heading"
+                >
+
+                    <h2 id="tampering-heading">
+                        ⚠ SYSTEM WARNING: UNAUTHORIZED MODIFICATIONS DETECTED
+                    </h2>
+
+                    <p>
+                        WARNING: THE FOLLOWING SYSTEM PARAMETERS HAVE BEEN
+                        ALTERED BY AN UNIDENTIFIED SOURCE.
+                    </p>
+
+                    <p>
+                        BLACK MESA PERSONNEL HAVE DEACTIVATED ALL AFFECTED
+                        PARAMETERS TO PREVENT UNAUTHORIZED SYSTEM OPERATION.
+                    </p>
+
+                    <p>
+                        THESE PARAMETERS ARE CURRENTLY NON-FUNCTIONAL AND
+                        HAVE NO EFFECT ON THE MAIN ARCHIVE, WEBSITE,
+                        OR ASSOCIATED SYSTEM FILES.
+                    </p>
+
+                    <p>
+                        ATTEMPTING TO MODIFY THESE PARAMETERS IS NOT
+                        RECOMMENDED.
+                    </p>
+
+                    <p class="warning-status">
+                        PARAMETER STATUS: DEACTIVATED BY FACILITY STAFF
+                    </p>
+
+                </section>
+
+
+                <!-- =========================================
+                    ADVANCED SYSTEM PARAMETERS
+                ========================================== -->
+
+                <section class="advanced-section">
+
+                    <h2 class="section-banner">
+                        ADVANCED SYSTEM PARAMETERS
+                    </h2>
+
+                    <p class="section-description">
+                        The following parameters are not required for
+                        normal archive operation.
+                    </p>
+
+                    <p>
+                        Several parameters appear to have been added
+                        after the original archive was installed.
+                    </p>
+
+
+                    <!-- ADVANCED WARNING -->
+
+                    <div class="advanced-warning">
+
+                        <h3>CAUTION:</h3>
+
+                        <p>
+                            UNAUTHORIZED MODIFICATION OF SYSTEM PARAMETERS
+                            MAY RESULT IN UNEXPECTED SYSTEM BEHAVIOR.
+                        </p>
+
+                    </div>
+
+
+                    <!-- =========================================
+                        PARAMETER GRID
+                    ========================================== -->
+
+                    <div class="parameters-grid">
+
+
+                        <!-- =====================================
+                            LEFT COLUMN
+                        ====================================== -->
+
+                        <div class="parameter-column">
+
+
+                            <!-- VOX SYSTEM -->
+
+                            <div class="parameter">
+
+                                <label
+                                    for="system-voice"
+                                    class="vox-label"
+                                >
+                                    SYSTEM VOICE
+                                </label>
+
+                                <input
+                                    type="range"
+                                    id="system-voice"
+                                    min="0"
+                                    max="100"
+                                    value="75"
+                                >
+
+                                <span>ROCKET LAUNCH GOOD.</span>
+
+                            </div>
+
+
+                            <!-- ARCHIVE MEMORY -->
+
+                            <div class="parameter">
+
+                                <label for="archive-memory">
+                                    ARCHIVE MEMORY
+                                </label>
+
+                                <input
+                                    type="range"
+                                    id="archive-memory"
+                                    min="0"
+                                    max="100"
+                                    value="50"
+                                    disabled
+                                >
+
+                                <span>LOCKED</span>
+
+                            </div>
+
+
+                            <!-- TERMINAL FLICKER -->
+
+                            <div class="parameter">
+
+                                <label for="terminal-flicker">
+                                    TERMINAL FLICKER
+                                </label>
+
+                                <input
+                                    type="range"
+                                    id="terminal-flicker"
+                                    min="0"
+                                    max="100"
+                                    value="20"
+                                    disabled
+                                >
+
+                                <span>LOW | LOCKED</span>
+
+                            </div>
+
+
+                            <!-- HIDDEN DIRECTORY -->
+
+                            <div class="parameter">
+
+                                <label for="hidden-directory">
+                                    HIDDEN DIRECTORY
+                                </label>
+
+                                <input
+                                    type="range"
+                                    id="hidden-directory"
+                                    min="0"
+                                    max="100"
+                                    value="0"
+                                    disabled
+                                >
+
+                                <span>LOCKED </span>
+
+                            </div>
+
+
+                            <!-- DEVELOPER MODE -->
+
+                            <div class="parameter">
+
+                                <label for="developer-mode">
+                                    DEVELOPER MODE
+                                </label>
+
+                                <input
+                                    type="range"
+                                    id="developer-mode"
+                                    min="0"
+                                    max="100"
+                                    value="0"
+                                    disabled
+                                >
+
+                                <span>DISABLED</span>
+
+                            </div>
+
+
+                            <!-- ARCHIVE ECHO -->
+
+                            <div class="parameter">
+
+                                <label for="archive-echo">
+                                    GNOME ACHIVEMENT
+                                </label>
+
+                                <input
+                                    type="range"
+                                    id="archive-echo"
+                                    min="0"
+                                    max="100"
+                                    value="0"
+                                    disabled
+                                >
+
+                                <span>LOCKED</span>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <!-- =====================================
+                            RIGHT COLUMN
+                        ====================================== -->
+
+                        <div class="parameter-column">
+
+
+                            <!-- SODA MODE -->
+
+                            <div class="parameter">
+
+                                <label for="soda-mode">
+                                    SODA MODE
+                                </label>
+
+                                <input
+                                    type="range"
+                                    id="soda-mode"
+                                    min="0"
+                                    max="100"
+                                    value="50"
+                                >
+
+
+                            </div>
+
+                            
+                            <!-- PASSPORT VERIFICATION -->
+
+                            <div class="parameter">
+
+                                <label
+                                    for="passport-verification"
+                                    class="passport-label"
+                                >
+                                    <a href="https://en.wikipedia.org/wiki/Passport"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+                                        PASSPORT VERIFICATION
+                                    </a>
+                                </label>
+
+                                <input
+                                    type="range"
+                                    id="passport-verification"
+                                    min="0"
+                                    max="100"
+                                    value="100"
+                                    disabled
+                                >
+
+
+                            </div>
+
+
+                            <!-- COOMER NODE -->
+
+                            <div class="parameter">
+
+                                <label
+                                    for="coomer-node"
+                                    class="green-label"
+                                >
+                                    <a href="../coomer-secret/secret-coomer.html">
+                                        COOMER NODE
+                                    </a>
+                                </label>
+
+                                <input
+                                    type="range"
+                                    id="coomer-node"
+                                    min="0"
+                                    max="100"
+                                    value="50"
+                                >
+
+                                <span>HELLO, GORDON!</span>
+
+                            </div>
+
+
+                            <!-- BENREY PROTOCOL -->
+
+                            <div class="parameter">
+
+                                <label
+                                    for="benrey-protocol"
+                                    class="blue-label"
+                                >
+                                    <a href="../secret.html">
+                                        BENREY PROTOCOL
+                                     </a>    
+                                </label>
+
+                                <input
+                                    type="range"
+                                    id="benrey-protocol"
+                                    min="0"
+                                    max="100"
+                                    value="50"
+                                >
+
+                                <span>DO YOU HAVE YOUR PASSPORT?</span>
+
+                            </div>
+
+
+                            <!-- XEN SIGNAL -->
+
+                            <div class="parameter">
+
+                                <label for="xen-signal">
+                                    XEN SIGNAL
+                                </label>
+
+                                <input
+                                    type="range"
+                                    id="xen-signal"
+                                    min="0"
+                                    max="100"
+                                    value="50"
+                                    disabled
+                                >
+
+                                <span>NO SIGNAL</span>
+
+                            </div>
+
+
+                            
+                            <!-- G-MAN ACCESS -->
+
+                            <div class="parameter">
+
+                                <label
+                                    for="gman-access"
+                                    class="gman-label"
+                                >
+                                    <a href="https://youtu.be/SBchPPTnbL8?t=2602" target="_blank" rel="noopener noreferrer">
+                                        G-MAN ACCESS
+                                    </a>
+                                </label>
+
+                                <input
+                                    type="range"
+                                    id="gman-access"
+                                    min="0"
+                                    max="100"
+                                    value="0"
+                                    disabled
+                                >
+
+                                <span>UNFORESEEN CONSEQUENCES</span>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =========================================
+                        ADVANCED SYSTEM NOTE
+                    ========================================== -->
+
+                    <div class="advanced-note">
+
+                        <p>SYSTEM NOTE:</p>
+
+                        <p>
+                            Certain parameters appear to have been added
+                            after the original archive was installed.
+                        </p>
+
+                        <p>
+                            Their original functions remain undocumented.
+                        </p>
+
+                        <p>
+                            All affected parameters have been disabled
+                            by Black Mesa personnel.
+                        </p>
+
+                        <p>
+                            <em>
+                                We strongly advise against investigating
+                                these files further.
+                            </em>
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <div class="system-progress" aria-hidden="true">
+                    <span></span>
+                </div>
+
+                <footer class="system-footer">
+
+                    <a href="../index.html" class="return-button">
+                        RETURN TO MAIN DATABASE
+                    </a>
+
+                </footer>
+
+
+            </div>
+
+
+            <aside
+                class="backup-info"
+                aria-label="System backup information"
+            >
+
+                <p>LAST SYSTEM BACKUP:</p>
+                <p>03/05/20XX 06:14:07</p>
+
+            </aside>
+
+        </main>
+
+
+
+
+        <script src="system_files.js"></script>
+
+    </body>
+
+</html>

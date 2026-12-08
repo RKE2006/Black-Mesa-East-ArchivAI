@@ -1,0 +1,1214 @@
+/* =========================================
+   BLACK MESA EAST
+   CONTACT / REPORT SUBMISSION PAGE
+========================================= */
+
+
+/* =========================================
+   1. GLOBAL VARIABLES
+========================================= */
+
+:root {
+    --mesa-blue: #213eff;
+    --mesa-orange: #ffa500;
+    --mesa-black: #000000;
+    --mesa-field: #1c1e20;
+    --mesa-white: #ffffff;
+}
+
+
+/* =========================================
+   2. GLOBAL RESET
+========================================= */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    font-family: "Trebuchet MS", sans-serif !important;
+}
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+
+    background-color: var(--mesa-blue) !important;
+    color: var(--mesa-white);
+
+    overflow-x: hidden;
+}
+
+
+/* =========================================
+   3. MAIN PAGE CONTAINER
+========================================= */
+
+.database-panel {
+    display: flex;
+    flex-direction: column;
+
+    position: relative;
+
+    width: 100%;
+    min-height: 100vh;
+
+    background-color: var(--mesa-blue) !important;
+    color: var(--mesa-white);
+}
+
+
+/* =========================================
+   4. SYSTEM INFORMATION
+========================================= */
+
+.system-info {
+    position: absolute;
+
+    top: 15px;
+    left: 15px;
+
+    z-index: 2;
+
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.system-info p {
+    margin-bottom: 2px;
+}
+
+
+/* =========================================
+   5. MAIN CONTENT
+========================================= */
+
+.database-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+
+    padding: 35px 20px 30px;
+
+    text-align: center;
+}
+
+
+/* =========================================
+   6. LOGO / PAGE ICON
+========================================= */
+
+.logo-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+
+    margin: 5px 0 15px;
+}
+
+.page-icon {
+    display: block;
+
+    width: 100%;
+    max-width: 180px;
+
+    height: auto;
+
+    object-fit: contain;
+}
+
+
+/* =========================================
+   7. PAGE HEADING
+========================================= */
+
+.personnel-heading {
+    width: 100%;
+    max-width: 750px;
+
+    margin: 10px 0;
+}
+
+.personnel-heading h1 {
+    font-size: 19px;
+    font-weight: bold;
+
+    letter-spacing: 0.5px;
+}
+
+.personnel-heading p {
+    max-width: 390px;
+
+    margin: 8px auto;
+
+    font-size: 9px;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+
+/* =========================================
+   8. RETURN BUTTON
+========================================= */
+
+.return-button {
+    display: inline-block;
+
+    padding: 12px 24px;
+    margin: 12px 0 25px;
+
+    border: 1px solid #ffffff;
+
+    color: #ffffff;
+    text-decoration: none;
+    text-align: center;
+    font-size: 13px;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.return-button:hover,
+.return-button:focus-visible {
+    background-color: #ffffff;
+    color: #213eff;
+}
+
+.return-button:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
+}
+
+.bottom-return {
+    margin-top: 35px;
+}
+
+/* =========================================
+   9. REPORT FORM CONTAINER
+========================================= */
+
+.report-form-container {
+    position: relative;
+
+    width: 100%;
+    max-width: 500px;
+
+    margin: 0 auto 10px;
+    padding: 16px;
+
+    border: none;
+    border-radius: 0;
+
+    background-color: var(--mesa-black);
+
+    color: var(--mesa-white);
+
+    text-align: left;
+}
+
+
+/* =========================================
+   10. FORM ICON
+========================================= */
+
+.form-icon {
+    position: absolute;
+
+    top: 6px;
+    right: 6px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 0;
+}
+
+.form-icon img {
+    display: block;
+
+    width: 30px;
+    height: 30px;
+
+    object-fit: contain;
+}
+
+
+/* =========================================
+   11. FORM SECTIONS
+========================================= */
+
+.form-section {
+    width: 100%;
+
+    margin-bottom: 17px;
+    padding-bottom: 0;
+
+    border-bottom: none;
+}
+
+.form-section:last-of-type {
+    margin-bottom: 10px;
+}
+
+.form-section h2 {
+    margin-bottom: 5px;
+    padding-bottom: 0;
+
+    border-bottom: none;
+
+    color: var(--mesa-white);
+
+    font-size: 19px;
+    font-weight: bold;
+
+    letter-spacing: 0;
+}
+
+
+/* =========================================
+   12. FORM FIELDS
+========================================= */
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+
+    margin-bottom: 10px;
+}
+
+.form-field:last-child {
+    margin-bottom: 0;
+}
+
+.form-field label {
+    margin-bottom: 7px;
+
+    color: var(--mesa-white);
+
+    font-size: 12px;
+    font-weight: bold;
+
+    letter-spacing: 0;
+}
+
+
+/* =========================================
+   13. TEXT INPUTS
+========================================= */
+
+.form-field input[type="text"],
+.form-field input[type="email"],
+.form-field textarea {
+
+    display: block;
+
+    width: 100%;
+
+    padding: 11px 13px;
+
+    border: 1px dotted var(--mesa-orange);
+    border-radius: 10px;
+
+    outline: none;
+
+    background-color: var(--mesa-field);
+
+    color: var(--mesa-white);
+
+    font-size: 12px;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+    color: var(--mesa-white);
+    opacity: 0.9;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+    border-color: var(--mesa-orange);
+
+    outline: 1px solid var(--mesa-orange);
+    outline-offset: 2px;
+
+    background-color: var(--mesa-field);
+}
+
+
+/* =========================================
+   14. DESCRIPTION TEXTAREA
+========================================= */
+
+.form-field textarea {
+    min-height: 159px;
+
+    padding: 12px;
+
+    resize: vertical;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   15. REPORT CLASSIFICATION
+========================================= */
+
+.report-type-fieldset {
+    width: 100%;
+
+    padding: 10px 13px;
+
+    border: 1px dotted var(--mesa-orange);
+    border-radius: 10px;
+
+    background-color: var(--mesa-field);
+}
+
+.report-type-fieldset legend {
+    padding: 0 5px;
+
+    color: var(--mesa-white);
+
+    font-size: 12px;
+}
+
+
+/* =========================================
+   16. REPORT TYPE OPTIONS
+========================================= */
+
+.report-type-options {
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+
+    padding: 0;
+}
+
+.report-type-options label {
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+
+    color: var(--mesa-white);
+
+    font-size: 12px;
+    font-weight: normal;
+
+    cursor: pointer;
+}
+
+.report-type-options input[type="radio"] {
+    width: 13px;
+    height: 13px;
+
+    flex-shrink: 0;
+
+    accent-color: var(--mesa-orange);
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   17. FORM NOTICE
+========================================= */
+
+.form-notice {
+    margin: 8px 0 15px;
+
+    padding: 0;
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--mesa-white);
+
+    font-size: 8px;
+    font-style: italic;
+
+    line-height: 1.6;
+    text-align: center;
+}
+
+
+/* =========================================
+   18. SUBMIT BUTTON
+========================================= */
+
+.submit-button {
+    display: block;
+
+    width: 100%;
+
+    padding: 13px;
+
+    border: 1px solid var(--mesa-orange);
+    border-radius: 10px;
+
+    background-color: var(--mesa-orange);
+
+    color: var(--mesa-black);
+
+    font-size: 17px;
+    font-weight: bold;
+
+    letter-spacing: 0;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.submit-button:hover,
+.submit-button:focus-visible {
+    background-color: #ffb52e;
+    color: var(--mesa-black);
+}
+
+.submit-button:focus-visible {
+    outline: 2px solid var(--mesa-white);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   19. SUBMISSION CONFIRMATION
+========================================= */
+
+.submission-confirmation {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    max-width: 500px;
+
+    margin: 15px auto 25px;
+    padding: 30px 25px;
+
+    border: none;
+    border-radius: 0;
+
+    background-color: var(--mesa-black);
+
+    color: var(--mesa-white);
+
+    text-align: center;
+}
+
+.submission-confirmation[hidden] {
+    display: none !important;
+}
+
+.confirmation-icon {
+    margin-bottom: 20px;
+}
+
+.confirmation-icon img {
+    display: block;
+
+    width: 50px;
+    height: auto;
+}
+
+.confirmation-message {
+    width: 100%;
+}
+
+.confirmation-message > p:first-child {
+    margin-bottom: 12px;
+
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.confirmation-message h2 {
+    margin-bottom: 18px;
+
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.confirmation-message p {
+    margin-bottom: 12px;
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   20. CLOSE TERMINAL BUTTON
+========================================= */
+
+.close-terminal-button {
+    margin-top: 20px;
+
+    padding: 11px 22px;
+
+    border: none;
+
+    background-color: transparent;
+
+    color: var(--mesa-white);
+
+    font-size: 25px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.close-terminal-button:hover,
+.close-terminal-button:focus-visible {
+    background-color: var(--mesa-white);
+    color: var(--mesa-blue);
+}
+
+
+/* =========================================
+   21. REPORTING NOTICE
+========================================= */
+
+.reporting-notice {
+    width: 100%;
+    max-width: 650px;
+
+    margin: 20px auto;
+    padding: 15px 20px;
+
+    border: 1px solid var(--mesa-white);
+
+    color: var(--mesa-white);
+
+    font-size: 13px;
+    font-weight: bold;
+
+    line-height: 1.8;
+    letter-spacing: 0.5px;
+
+    text-align: center;
+
+    opacity: 1;
+}
+
+
+/* =========================================
+   22. SYSTEM BACKUP INFORMATION
+========================================= */
+
+.backup-info {
+    width: 100%;
+
+    margin-top: auto;
+
+    padding: 10px 20px;
+
+    background-color: transparent;
+
+    color: var(--mesa-white);
+
+    text-align: right;
+
+    font-size: 8px;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   23. CRT SCANLINES
+========================================= */
+
+body::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 999;
+
+    opacity: 0.16;
+
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.35) 0px,
+        rgba(255, 255, 255, 0.35) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+
+    animation: tv-static 0.15s steps(4) infinite;
+}
+
+
+/* =========================================
+   24. CRT SCREEN VIGNETTE
+========================================= */
+
+body::after {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 1000;
+
+    background: radial-gradient(
+        ellipse at center,
+        transparent 40%,
+        rgba(0, 0, 0, 0.15) 65%,
+        rgba(0, 0, 0, 0.45) 100%
+    );
+}
+
+
+/* =========================================
+   25. CRT STATIC ANIMATION
+========================================= */
+
+@keyframes tv-static {
+    0% {
+        transform: translateY(0);
+    }
+
+    25% {
+        transform: translateY(1px);
+    }
+
+    50% {
+        transform: translateY(-1px);
+    }
+
+    75% {
+        transform: translateY(2px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   26. TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 800px) {
+
+    .database-panel {
+        min-height: 100svh;
+    }
+
+    .database-content {
+        padding: 35px 24px;
+    }
+
+    .report-form-container,
+    .submission-confirmation {
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .personnel-heading {
+        max-width: 600px;
+    }
+
+    .backup-info {
+        margin-top: 30px;
+    }
+}
+
+
+/* =========================================
+   27. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+
+    .database-panel {
+        min-height: 100svh;
+    }
+
+    .system-info {
+        position: relative;
+        top: auto;
+        left: auto;
+
+        width: 100%;
+        padding: 15px 16px;
+
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+    .database-content {
+        width: 100%;
+        padding: 20px 16px 30px;
+    }
+
+    .logo-section {
+        margin: 5px 0 12px;
+    }
+
+    .page-icon {
+        width: 100%;
+        max-width: 150px;
+    }
+
+    .personnel-heading {
+        width: 100%;
+        margin: 12px 0 18px;
+    }
+
+    .personnel-heading h1 {
+        font-size: clamp(17px, 5vw, 22px);
+        line-height: 1.3;
+    }
+
+    .personnel-heading p {
+        width: 100%;
+        max-width: 350px;
+
+        margin: 10px auto;
+
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .return-button {
+        display: inline-block;
+
+        max-width: 100%;
+
+        margin: 10px 0 20px;
+        padding: 10px 16px;
+
+        font-size: 11px;
+    }
+
+    .bottom-return {
+        margin-top: 25px;
+    }
+
+
+    /* REPORT FORM */
+
+    .report-form-container {
+        width: 100%;
+        max-width: 500px;
+
+        margin: 10px auto 15px;
+        padding: 20px 15px;
+    }
+
+    .form-icon {
+        top: 8px;
+        right: 8px;
+    }
+
+    .form-icon img {
+        width: 26px;
+        height: 26px;
+    }
+
+    .form-section {
+        margin-bottom: 20px;
+    }
+
+    .form-section h2 {
+        padding-right: 30px;
+
+        font-size: 17px;
+        line-height: 1.4;
+    }
+
+    .form-field {
+        margin-bottom: 14px;
+    }
+
+    .form-field label {
+        margin-bottom: 7px;
+
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    .form-field input[type="text"],
+    .form-field input[type="email"],
+    .form-field textarea {
+        width: 100%;
+        min-width: 0;
+
+        padding: 13px;
+
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .form-field textarea {
+        min-height: 160px;
+        resize: vertical;
+    }
+
+
+    /* REPORT CLASSIFICATION */
+
+    .report-type-fieldset {
+        width: 100%;
+        padding: 14px 12px;
+    }
+
+    .report-type-fieldset legend {
+        font-size: 12px;
+    }
+
+    .report-type-options {
+        gap: 9px;
+    }
+
+    .report-type-options label {
+        align-items: flex-start;
+
+        gap: 9px;
+
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .report-type-options input[type="radio"] {
+        width: 16px;
+        height: 16px;
+
+        margin-top: 2px;
+    }
+
+
+    /* FORM NOTICE */
+
+    .form-notice {
+        margin: 12px 0 18px;
+
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+
+    /* SUBMIT BUTTON */
+
+    .submit-button {
+        width: 100%;
+
+        min-height: 48px;
+
+        padding: 13px;
+
+        font-size: 16px;
+    }
+
+
+    /* SUBMISSION CONFIRMATION */
+
+    .submission-confirmation {
+        width: 100%;
+        max-width: 500px;
+
+        margin: 15px auto 20px;
+        padding: 30px 18px;
+    }
+
+    .confirmation-icon {
+        margin-bottom: 16px;
+    }
+
+    .confirmation-icon img {
+        width: 45px;
+    }
+
+    .confirmation-message > p:first-child {
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+    .confirmation-message h2 {
+        font-size: 22px;
+        line-height: 1.3;
+    }
+
+    .confirmation-message p {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .close-terminal-button {
+        margin-top: 15px;
+        padding: 12px 18px;
+
+        font-size: 20px;
+    }
+
+
+    .reporting-notice {
+    width: 100%;
+    max-width: 550px;
+
+    margin: 15px auto;
+    padding: 10px;
+
+    color: var(--mesa-white);
+
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 1.8;
+
+    text-align: center;
+
+    opacity: 1;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .reporting-notice {
+        font-size: 11px;
+        line-height: 1.8;
+        padding: 10px 5px;
+    }
+}
+
+/* SMALL PHONES */
+@media (max-width: 380px) {
+    .reporting-notice {
+        font-size: 10px;
+        line-height: 1.7;
+    }
+}
+
+    /* BACKUP INFORMATION */
+
+    .backup-info {
+        position: static;
+
+        width: 100%;
+
+        margin-top: auto;
+        padding: 15px 16px;
+
+        font-size: 9px;
+        line-height: 1.6;
+
+        text-align: center;
+    }
+}
+
+.reporting-notice {
+    font-size: 12px;
+    line-height: 1.7;
+
+    padding: 12px 10px;
+    margin: 15px auto;
+}
+
+
+/* =========================================
+   28. SMALL PHONE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 380px) {
+
+    .system-info {
+        padding: 12px;
+        font-size: 9px;
+    }
+
+    .database-content {
+        padding: 18px 12px 25px;
+    }
+
+    .page-icon {
+        max-width: 125px;
+    }
+
+    .personnel-heading h1 {
+        font-size: 17px;
+    }
+
+    .personnel-heading p {
+        font-size: 11px;
+    }
+
+    .report-form-container {
+        padding: 18px 12px;
+    }
+
+    .form-section h2 {
+        font-size: 15px;
+    }
+
+    .form-field label {
+        font-size: 11px;
+    }
+
+    .form-field input[type="text"],
+    .form-field input[type="email"],
+    .form-field textarea {
+        padding: 11px;
+
+        font-size: 13px;
+    }
+
+    .report-type-options label {
+        font-size: 12px;
+    }
+
+    .form-notice {
+        font-size: 10px;
+    }
+
+    .submit-button {
+        font-size: 15px;
+    }
+
+    .submission-confirmation {
+        padding: 25px 13px;
+    }
+
+    .confirmation-message h2 {
+        font-size: 19px;
+    }
+
+    .confirmation-message p {
+        font-size: 12px;
+    }
+
+    .backup-info {
+        font-size: 8px;
+    }
+}
+
+
+/* =========================================
+   29. EXTRA SMALL SCREENS
+========================================= */
+
+@media (max-width: 320px) {
+
+    .database-content {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .report-form-container {
+        padding: 16px 10px;
+    }
+
+    .form-section h2 {
+        font-size: 14px;
+    }
+
+    .form-field input[type="text"],
+    .form-field input[type="email"],
+    .form-field textarea {
+        font-size: 12px;
+    }
+
+    .report-type-options label {
+        font-size: 11px;
+    }
+
+    .return-button {
+        padding: 9px 11px;
+        font-size: 10px;
+    }
+}
+
+.reporting-notice {
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   30. TOUCHSCREEN IMPROVEMENTS
+========================================= */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .return-button,
+    .submit-button,
+    .close-terminal-button {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .form-field input,
+    .form-field textarea,
+    .report-type-options input {
+        font-size: 16px;
+    }
+
+    .report-type-options label {
+        min-height: 30px;
+    }
+}
+
+
+/* =========================================
+   31. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    body::before {
+        animation: none;
+    }
+
+    .return-button,
+    .submit-button,
+    .close-terminal-button {
+        transition: none;
+    }
+}
+
+/* =========================================
+   32. GLOBAL FONT ENFORCEMENT
+   ALL ELEMENTS USE TREBUCHET MS
+========================================= */
+
+*,
+*::before,
+*::after {
+    font-family: "Trebuchet MS", sans-serif !important;
+}

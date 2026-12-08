@@ -1,0 +1,45 @@
+04. Connecting everything to your HTML pages
+Add these stylesheet and script references to each Act page.
+
+Put the CSS inside your <head>:
+
+<link rel="stylesheet" href="../css/log.css">
+<link rel="stylesheet" href="../css/media.css">
+Put the JavaScript before the closing </body>:
+
+<script src="../js/character-highlighting.js"></script>
+<script src="../js/media.js"></script>
+Adjust the relative paths if your HTML files are stored in a different folder.
+
+05. How to use the templates
+For every new media entry:
+
+Copy the appropriate HTML template.
+
+Paste it inside your event log.
+
+Change the camera, location, subjects and timestamp.
+
+Change the recovery information and figure caption.
+
+Replace the placeholder with an actual image or video when available.
+
+For example, to insert an actual image, replace the placeholder <div> with:
+
+<img
+    data-media-image
+    src="../images/act-01/security-e04.jpg"
+    alt="Recovered personnel arrival footage"
+>
+The JavaScript will automatically detect whether the image loads. If it fails, it will display a missing-image placeholder.
+
+
+4. Connect the files to your website
+Your existing HTML pages should already load log.css and your character-highlighting JavaScript.
+
+Add the new media script alongside those files:
+
+<link rel="stylesheet" href="css/log.css">
+
+<script src="js/character-highlighting.js" defer></script>
+<script src="js/media.js" defer></script>

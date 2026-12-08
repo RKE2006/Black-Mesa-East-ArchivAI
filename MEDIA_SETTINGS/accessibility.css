@@ -1,0 +1,109 @@
+/* =========================================
+   BLACK MESA EAST
+   GLOBAL ACCESSIBILITY STYLES
+========================================= */
+
+:root {
+    --text-scale: 1;
+    --large-text-scale: 1;
+
+    --crt-opacity: 0.12;
+    --static-opacity: 0.10;
+    --crt-vignette: 1;
+}
+
+/* TEXT SCALING */
+
+body {
+    font-size: calc(
+        16px * var(--text-scale) * var(--large-text-scale)
+    );
+}
+
+/* HIGH CONTRAST */
+
+body.high-contrast {
+    --text-muted: #FFFFFF;
+    --border-muted: rgba(255,255,255,0.8);
+}
+
+body.high-contrast,
+body.high-contrast main,
+body.high-contrast section {
+    color: #FFFFFF;
+}
+
+body.high-contrast p,
+body.high-contrast label,
+body.high-contrast span,
+body.high-contrast li {
+    color: #FFFFFF;
+}
+
+body.high-contrast a {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+}
+
+/* MONOCHROME */
+
+body.monochrome {
+    filter: grayscale(100%);
+}
+
+/* REDUCED MOTION */
+
+body.reduced-motion *,
+body.reduced-motion *::before,
+body.reduced-motion *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+}
+
+html.reduced-motion {
+    scroll-behavior: auto !important;
+}
+
+/* CRT EFFECTS */
+
+body.crt-lines-disabled .crt-scanlines {
+    display: none !important;
+}
+
+body.crt-static-disabled .crt-static {
+    display: none !important;
+}
+
+/* ACCESSIBILITY FOCUS */
+
+body :focus-visible {
+    outline: 3px solid #FFA100 !important;
+    outline-offset: 4px;
+}
+
+/* BETTER TEXT READABILITY */
+
+body {
+    line-height: 1.6;
+}
+
+body img {
+    max-width: 100%;
+}
+
+/* RESPONSIVE LARGE TEXT */
+
+@media (max-width: 600px) {
+    body.large-text {
+        overflow-wrap: break-word;
+    }
+}
+
+/* RESPECT OPERATING SYSTEM MOTION SETTINGS */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}

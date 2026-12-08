@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <meta name="theme-color" content="#213eff">
+        <meta name="description" content="Black Mesa East archival database. Public research facility records and personnel files.">
+
+        <title>Black Mesa East | ArchivAI Database</title>
+
+        <link rel="icon" type="image/png" href="images/Flavicon_BME.png">
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+
+        <!-- CONTENT WARNING POPUP -->
+
+        <dialog
+            id="content-warning"
+            class="content-warning"
+            aria-labelledby="warning-title"
+            aria-describedby="warning-description"
+        >
+
+            <div class="warning-container">
+
+                <h1 id="warning-title" class="warning-title">
+                    PREPARE FOR UNFORESEEN CONSEQUENCES
+                </h1>
+
+                <div class="warning-introduction">
+                    <h2>CONTENT WARNING</h2>
+
+                    <p id="warning-description">
+                        Before entering, please be advised that this website contains content
+                        that may be disturbing or unsuitable for some viewers.
+                    </p>
+
+                    <h2>The following content is present:</h2>
+                </div>
+
+                <div class="warning-categories">
+
+                    <p>
+                        <u>Spoilers:</u> Half-Life VR but the AI Is Self-Aware (HLVRAI).
+                    </p>
+
+                    <p>
+                        <u>Violence:</u> Blood, gore, and science-fiction horror.
+                    </p>
+
+                    <p>
+                        <u>Weapons:</u> Depictions and use of various weapons.
+                    </p>
+
+                    <p>
+                        <u>Flashing Lights:</u> Rapid flashing lights and other potentially
+                        disorienting visual effects.
+                    </p>
+
+                </div>
+
+                <div class="warning-acknowledgement">
+
+                    <p>
+                        By proceeding, you acknowledge that you have
+                        been made aware of these content warnings.
+                    </p>
+
+                </div>
+
+                <h2 class="warning-discretion">
+                    Viewer discretion is advised.
+                </h2>
+
+                <button
+                    type="button"
+                    id="warning-continue"
+                    class="warning-continue"
+                    aria-label="Continue to the Black Mesa East archival database"
+                >
+                    [ CONTINUE ]
+                </button>
+
+            </div>
+
+        </dialog>
+
+        <main class="database-panel">
+
+            <!-- SYSTEM INFORMATION -->
+
+            <header class="system-info" aria-label="Facility system information">
+                <p>BLACK MESA RESEARCH FACILITY</p>
+                <p>EAST LABORATORY - ARCHIVAL DATABASE</p>
+                <p>FACILITY: EAST LAB</p>
+                <p>TERMINAL: E-LAB-ARCH-01</p>
+                <p>USER: GUEST</p>
+                <p>SECURITY LEVEL: PUBLIC</p>
+                <p>SYSTEM STATUS: ONLINE</p>
+            </header>
+
+            <!-- MAIN DATABASE CONTENT -->
+
+            <section class="database-content" aria-labelledby="database-title">
+
+                <!-- BLACK MESA EAST LOGO -->
+
+                <div class="logo-section">
+                    <img
+                        src="images/BLACKMESAEAST_LOGO.png"
+                        alt="Black Mesa East research facility logo"
+                        class="black-mesa-logo"
+                    >
+                </div>
+
+                <!-- DATABASE SELECTION -->
+
+                <h1 id="database-title" class="section-heading">
+                    SELECT DATABASE:
+                </h1>
+
+                <nav aria-label="Archival database navigation">
+
+                    <!-- PERSONNEL DATABASE -->
+
+                    <div class="database-option">
+                        <a
+                            href="personnel.html"
+                            class="database-button"
+                            aria-label="Open personnel and threats files database"
+                        >
+                            [01] PERSONNEL &amp; THREATS FILES
+                        </a>
+
+                        <p class="button-description">
+                            Personnel records / threat assessments
+                        </p>
+                    </div>
+
+                    <!-- EVENTS AND RESEARCH DATABASE -->
+
+                    <div class="database-option">
+                        <a
+                            href="events_index.html"
+                            class="database-button"
+                            aria-label="Open event and research logs database"
+                        >
+                            [02] EVENT &amp; RESEARCH LOGS
+                        </a>
+
+                        <p class="button-description">
+                            Incident reports / research activity
+                        </p>
+                    </div>
+
+                    <!-- MEDIA AND SYSTEM ARCHIVE -->
+
+                    <div class="database-option">
+                        <a
+                            href="MEDIA_SETTINGS/media_system.html"
+                            class="database-button"
+                            aria-label="Open media and system archive"
+                        >
+                            [03] MEDIA &amp; SYSTEM ARCHIVE
+                        </a>
+
+                        <p class="button-description">
+                            Images / recordings / system files
+                        </p>
+                    </div>
+
+                </nav>
+
+            </section>
+
+            <!-- SYSTEM BACKUP INFORMATION -->
+
+            <footer class="backup-info">
+                <p>LAST SYSTEM BACKUP:</p>
+                <p>03/05/20XX 06:14:07</p>
+            </footer>
+
+        </main>
+
+        <script src="popup.js"></script> 
+
+    </body>
+
+</html>

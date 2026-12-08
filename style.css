@@ -1,0 +1,2472 @@
+
+/* =========================================
+   BLACK MESA EAST ARCHIVAL DATABASE
+   MAIN STYLESHEET
+========================================= */
+
+
+/* =========================================
+   1. CUSTOM FONTS
+========================================= */
+
+@font-face {
+    font-family: "Retron2000";
+    src: url("fonts/Retron2000.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Speedwriter";
+    src: url("fonts/Speedwriter.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Finurlig";
+    src: url("fonts/Finurlig DEMO Regular 400.otf") format("opentype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Terminal Grotesque";
+    src: url("fonts/terminal-grotesque.grotesque-regular.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+.darnold {
+    font-family: "Terminal Grotesque", sans-serif;
+    color: #F1650D;
+    text-shadow: 2px 2px 3px #000000;
+}
+
+
+/* G-Man */
+.gman {
+    font-family: Arial, sans-serif;
+    color: #000000;
+    text-shadow: 0 0 5px #FFFFFF, 0 0 10px #FFFFFF;
+}
+
+
+/* Broadcast / Vox */
+@font-face {
+    font-family: "Ticking Timebomb BB";
+    src: url("fonts/ticking-timebomb-bb.regular.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+.broadcast,
+.vox {
+    font-family: "Ticking Timebomb BB", sans-serif;
+    color: #FF0000;
+    text-shadow: 2px 2px 3px #000000;
+}
+
+
+/* Devil Gun Mode */
+@font-face {
+    font-family: "DPComic";
+    src: url("fonts/dpcomic.regular.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+.devil-gun-mode {
+    font-family: "DPComic", sans-serif;
+    color: #FF0000;
+    text-shadow: 2px 2px 3px #000000;
+}
+
+
+/* Radio */
+@font-face {
+    font-family: "Unispace Bold";
+    src: url("fonts/Unispace Bd It.otf") format("opentype");
+    font-weight: bold;
+    font-style: italic;
+    font-display: swap;
+}
+
+.radio {
+    font-family: "Unispace Bold", monospace;
+    font-weight: bold;
+    color: #38423A;
+    text-shadow: 0 0 5px #15840C, 0 0 10px #15840C;
+}
+
+/* =========================================
+   2. GLOBAL RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Trebuchet MS", sans-serif;
+}
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #213eff;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+
+/* =========================================
+   3. MAIN PAGE CONTAINERS
+========================================= */
+
+.database-panel,
+.personnel-panel {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background-color: #213eff;
+}
+
+
+/* =========================================
+   4. SYSTEM INFORMATION
+========================================= */
+
+.system-info {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 2;
+
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.system-info p {
+    margin-bottom: 2px;
+}
+
+
+/* =========================================
+   5. LOGO
+========================================= */
+
+.logo-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    margin: 10px 0 20px;
+}
+
+.black-mesa-logo {
+    display: block;
+
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+
+    object-fit: contain;
+}
+
+.page-icon {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 15px;
+}
+
+
+/* =========================================
+   6. HOME PAGE CONTENT
+========================================= */
+
+.database-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    padding: 22vh 15px 80px;
+
+    text-align: center;
+}
+
+.section-heading {
+    margin: 25px 0 15px;
+    font-size: 16px;
+}
+
+
+/* =========================================
+   7. HOME PAGE DATABASE BUTTONS
+========================================= */
+
+.database-option {
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 18px;
+}
+
+.database-button {
+    display: block;
+
+    width: 100%;
+    padding: 12px;
+
+    border: 1px solid #ffffff;
+
+    color: #ffffff;
+    text-align: center;
+    text-decoration: none;
+    font-size: 14px;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        opacity 0.25s ease;
+}
+
+a.database-button:hover,
+a.database-button:focus-visible {
+    background-color: #ffffff;
+    color: #213eff;
+    outline: none;
+}
+
+.database-button-disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.unavailable-label {
+    display: block;
+    margin-top: 3px;
+
+    font-size: 10px;
+    font-style: normal;
+    opacity: 0.8;
+}
+
+.button-description {
+    margin-top: 8px;
+
+    font-size: 12px;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+/* =========================================
+   8. PERSONNEL PAGE CONTENT
+========================================= */
+
+.personnel-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    padding: 160px 20px 60px;
+
+    text-align: center;
+}
+
+.personnel-heading {
+    margin: 15px 0 20px;
+}
+
+.personnel-heading h1 {
+    font-size: clamp(20px, 4vw, 28px);
+    font-weight: normal;
+}
+
+.personnel-heading p {
+    margin-top: 12px;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   9. RETURN BUTTON
+========================================= */
+
+.return-button {
+    display: inline-block;
+
+    padding: 12px 24px;
+    margin: 12px 0 25px;
+
+    border: 1px solid #ffffff;
+
+    color: #ffffff;
+    text-decoration: none;
+    text-align: center;
+    font-size: 13px;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.return-button:hover,
+.return-button:focus-visible {
+    background-color: #ffffff;
+    color: #213eff;
+}
+
+.return-button:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
+}
+
+.bottom-return {
+    margin-top: 35px;
+}
+
+
+/* =========================================
+   10. SCIENCE TEAM HEADING
+========================================= */
+
+.team-heading {
+    margin: 25px 0 30px;
+}
+
+.team-heading h2 {
+    font-size: 22px;
+    font-weight: normal;
+    font-style: italic;
+}
+
+
+/* =========================================
+   11. PERSONNEL GRID
+========================================= */
+
+.personnel-grid {
+    display: grid;
+
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 25px;
+
+    width: 100%;
+    max-width: 1000px;
+}
+
+/* FIRST THREE CHARACTERS */
+
+.personnel-card:nth-child(1),
+.personnel-card:nth-child(2),
+.personnel-card:nth-child(3) {
+    grid-column: span 2;
+}
+
+/* BOTTOM TWO CHARACTERS */
+
+.personnel-card:nth-child(4) {
+    grid-column: 2 / span 2;
+}
+
+.personnel-card:nth-child(5) {
+    grid-column: 4 / span 2;
+}
+
+
+/* =========================================
+   12. PERSONNEL PROFILE CARDS
+========================================= */
+
+.personnel-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+    height: auto;
+
+    padding: 18px;
+
+    border: 1px solid #ffffff;
+
+    background-color: transparent;
+
+    color: #ffffff;
+    text-align: center;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+
+/* =========================================
+   13. PERSONNEL CARD HOVER EFFECTS
+========================================= */
+
+.personnel-card:hover,
+.personnel-card:focus-visible {
+    background-color: #ffffff;
+    border-color: #ffffff;
+
+    transform: scale(1.03);
+}
+
+.personnel-card:hover .personnel-photo,
+.personnel-card:focus-visible .personnel-photo {
+    color: #213eff;
+    border-color: #213eff;
+}
+
+.personnel-card:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   14. PERSONNEL PHOTOGRAPHS
+========================================= */
+
+.personnel-photo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    height: auto;
+
+    margin-bottom: 18px;
+
+    overflow: hidden;
+
+    border: 1px dashed #ffffff;
+
+    color: #ffffff;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.personnel-image {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    max-width: 100%;
+    max-height: 350px;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+
+/* =========================================
+   15. CHARACTER NAME DEFAULT STYLES
+========================================= */
+
+.personnel-card h3,
+.personnel-card .character-name {
+    display: block;
+
+    width: 100%;
+
+    padding: 8px 4px;
+
+    font-family: "Trebuchet MS", sans-serif;
+
+    font-size: 15px;
+    font-weight: normal;
+    font-style: normal;
+
+    letter-spacing: 1px;
+
+    color: #ffffff;
+    background-color: transparent;
+
+    text-shadow: none;
+
+    transition:
+        color 0.25s ease,
+        background-color 0.25s ease,
+        text-shadow 0.25s ease;
+}
+
+
+/* =========================================
+   16. UNIFORM CHARACTER NAME BACKGROUND
+   75% BLACK BACKGROUND
+========================================= */
+
+.personnel-card:hover h3,
+.personnel-card:hover .character-name,
+.personnel-card:focus-visible h3,
+.personnel-card:focus-visible .character-name {
+    background-color: rgba(0, 0, 0, 0.75);
+}
+
+
+/* =========================================
+   17. CHARACTER-SPECIFIC CARD HOVER STYLES
+========================================= */
+
+
+/* =========================================
+   GORDON FREEMAN
+========================================= */
+
+.gordon-card:hover h3,
+.gordon-card:hover .character-name,
+.gordon-card:focus-visible h3,
+.gordon-card:focus-visible .character-name {
+
+    font-family: "Roboto", Arial, sans-serif;
+
+    font-weight: 500;
+
+    color: #ffffff;
+
+    text-shadow: none;
+}
+
+
+/* =========================================
+   DR. COOMER
+========================================= */
+
+.coomer-card:hover h3,
+.coomer-card:hover .character-name,
+.coomer-card:focus-visible h3,
+.coomer-card:focus-visible .character-name {
+
+    font-family: "Retron2000", sans-serif;
+
+    color: #10F419;
+
+    text-shadow:
+        1px 1px 2px #000000;
+}
+
+
+/* =========================================
+   BUBBY
+========================================= */
+
+.bubby-card:hover h3,
+.bubby-card:hover .character-name,
+.bubby-card:focus-visible h3,
+.bubby-card:focus-visible .character-name {
+
+    font-family: "Sylfaen", serif;
+
+    color: #2DECF4;
+
+    text-shadow:
+        1px 1px 2px #000000;
+}
+
+
+/* =========================================
+   TOMMY COOLATTA
+========================================= */
+
+.tommy-card:hover h3,
+.tommy-card:hover .character-name,
+.tommy-card:focus-visible h3,
+.tommy-card:focus-visible .character-name {
+
+    font-family: "Finurlig", sans-serif;
+
+    font-weight: 400;
+
+    color: #F9F903;
+
+    text-shadow:
+        0 0 2px rgba(0, 0, 0, 0.65),
+        0 0 4px rgba(0, 0, 0, 0.35);
+}
+
+
+/* =========================================
+   BENREY
+========================================= */
+
+.benrey-card:hover h3,
+.benrey-card:hover .character-name,
+.benrey-card:focus-visible h3,
+.benrey-card:focus-visible .character-name {
+
+    font-family: "Speedwriter", sans-serif;
+
+    color: #0400EB;
+
+    text-shadow:
+        0 0 3px rgba(255, 255, 255, 0.85),
+        0 0 7px rgba(255, 255, 255, 0.65),
+        0 0 12px rgba(255, 255, 255, 0.35);
+}
+
+
+/* =========================================
+   18. SYSTEM BACKUP INFORMATION
+========================================= */
+
+.backup-info {
+    position: fixed;
+
+    right: 15px;
+    bottom: 15px;
+
+    z-index: 2;
+
+    text-align: right;
+
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   19. CRT SCANLINES
+========================================= */
+
+body::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+    z-index: 999;
+
+    opacity: 0.16;
+
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.35) 0px,
+        rgba(255, 255, 255, 0.35) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+
+    animation: tv-static 0.15s steps(4) infinite;
+}
+
+
+/* =========================================
+   20. CRT SCREEN VIGNETTE
+========================================= */
+
+body::after {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+    z-index: 1000;
+
+    background: radial-gradient(
+        ellipse at center,
+        transparent 40%,
+        rgba(0, 0, 0, 0.15) 65%,
+        rgba(0, 0, 0, 0.45) 100%
+    );
+}
+
+
+/* =========================================
+   21. CRT STATIC ANIMATION
+========================================= */
+
+@keyframes tv-static {
+
+    0% {
+        transform: translateY(0);
+    }
+
+    25% {
+        transform: translateY(1px);
+    }
+
+    50% {
+        transform: translateY(-1px);
+    }
+
+    75% {
+        transform: translateY(2px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================================
+   22. TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 800px) {
+
+    /* PERSONNEL GRID */
+
+    .personnel-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        max-width: 650px;
+
+        gap: 20px;
+    }
+
+    .personnel-card:nth-child(n) {
+        grid-column: auto;
+        width: 100%;
+    }
+
+    /* CENTER FIFTH CHARACTER */
+
+    .personnel-card:nth-child(5) {
+        grid-column: 1 / -1;
+
+        width: calc(50% - 10px);
+
+        justify-self: center;
+    }
+
+}
+
+
+/* =========================================
+   23. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+
+    /* SYSTEM INFORMATION */
+
+    .system-info {
+        position: relative;
+
+        top: auto;
+        left: auto;
+
+        padding: 15px;
+
+        font-size: 11px;
+    }
+
+
+    /* HOME PAGE */
+
+    .database-content {
+        padding: 30px 16px 45px;
+    }
+
+    .black-mesa-logo {
+        max-width: 240px;
+    }
+
+    .database-option {
+        max-width: 100%;
+    }
+
+    .database-button {
+        padding: 18px 12px;
+        font-size: 16px;
+    }
+
+    .button-description {
+        font-size: 14px;
+    }
+
+    .section-heading {
+        font-size: 16px;
+    }
+
+
+    /* PERSONNEL PAGE */
+
+    .personnel-content {
+        padding: 25px 16px 40px;
+    }
+
+    .personnel-heading h1 {
+        font-size: 21px;
+    }
+
+    .personnel-heading p {
+        font-size: 13px;
+    }
+
+    .return-button {
+        width: 100%;
+        max-width: 350px;
+
+        padding: 17px 12px;
+
+        font-size: 15px;
+    }
+
+    .team-heading h2 {
+        font-size: 19px;
+    }
+
+
+    /* PERSONNEL GRID */
+
+    .personnel-grid {
+        grid-template-columns: 1fr;
+
+        width: 100%;
+        max-width: 380px;
+
+        gap: 20px;
+    }
+
+    .personnel-card:nth-child(n) {
+        grid-column: 1;
+        width: 100%;
+    }
+
+    .personnel-card {
+        min-height: 0;
+        padding: 15px;
+    }
+
+
+    /* PERSONNEL PHOTOGRAPHS */
+
+    .personnel-photo {
+        width: 100%;
+        height: auto;
+    }
+
+    .personnel-image {
+        width: 100%;
+        height: auto;
+
+        max-height: 400px;
+
+        object-fit: contain;
+    }
+
+
+    /* CHARACTER NAMES */
+
+    .personnel-card h3,
+    .personnel-card .character-name {
+        font-size: 17px;
+    }
+
+
+    /* HOVER EFFECT */
+
+    .personnel-card:hover {
+        transform: scale(1.01);
+    }
+
+
+    /* BACKUP INFORMATION */
+
+    .backup-info {
+        position: static;
+
+        padding: 15px;
+
+        text-align: right;
+
+        font-size: 10px;
+    }
+
+}
+
+
+/* =========================================
+   24. SMALL PHONE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 380px) {
+
+    /* HOME PAGE */
+
+    .database-content {
+        padding-top: 25px;
+    }
+
+    .black-mesa-logo {
+        max-width: 210px;
+    }
+
+
+    /* PERSONNEL HEADING */
+
+    .personnel-heading h1 {
+        font-size: 18px;
+    }
+
+
+    /* PERSONNEL CARDS */
+
+    .personnel-card {
+        min-height: 240px;
+    }
+
+}
+
+/* =========================================
+   BLACK MESA EAST
+   PERSONNEL POPUP SYSTEM
+========================================= */
+
+
+/* =========================================
+   BLACK MESA EAST
+   PERSONNEL POPUP SYSTEM
+========================================= */
+
+
+/* =========================================
+   25. POPUP DIALOG
+========================================= */
+
+.personnel-popup {
+    position: fixed;
+
+    width: min(950px, calc(100vw - 40px));
+    max-width: 950px;
+
+    height: auto;
+
+    max-height: 90vh;
+    max-height: 90dvh;
+
+    margin: auto;
+    padding: 0;
+
+    border: 1px solid #0400eb;
+
+    background: #080b12;
+    color: #d5d9e5;
+
+    overflow: hidden;
+
+    opacity: 0;
+    transform: translateY(25px);
+
+    transition:
+        opacity 350ms ease,
+        transform 350ms ease;
+}
+
+
+/* =========================================
+   26. POPUP OPEN ANIMATION
+========================================= */
+
+.personnel-popup.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   27. POPUP CLOSE ANIMATION
+========================================= */
+
+.personnel-popup.is-closing {
+    opacity: 0;
+    transform: translateY(25px);
+}
+
+
+/* =========================================
+   28. POPUP BACKDROP
+========================================= */
+
+.personnel-popup::backdrop {
+    background: rgba(0, 0, 0, 0);
+    transition: background-color 350ms ease;
+}
+
+.personnel-popup.is-visible::backdrop {
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.personnel-popup.is-closing::backdrop {
+    background: rgba(0, 0, 0, 0);
+}
+
+
+/* =========================================
+   29. POPUP WINDOW
+========================================= */
+
+.popup-window {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+
+    max-height: 90vh;
+    max-height: 90dvh;
+
+    min-height: 0;
+
+    overflow: hidden;
+
+    background: #080b12;
+}
+
+
+/* =========================================
+   30. POPUP TITLE BAR
+========================================= */
+
+.popup-titlebar {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    gap: 12px;
+
+    padding: 14px 18px;
+
+    background: #080b12;
+
+    border-bottom: 1px solid #0400eb;
+}
+
+.popup-titlebar h2 {
+    min-width: 0;
+
+    color: #ffa100;
+
+    font-size: clamp(13px, 2.5vw, 20px);
+
+    font-weight: normal;
+
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   31. POPUP CLOSE BUTTON
+========================================= */
+
+.popup-close {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    width: 38px;
+    height: 38px;
+
+    border: 1px solid #ffffff;
+
+    background: transparent;
+    color: #ffffff;
+
+    font-size: 24px;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.popup-close:hover,
+.popup-close:focus-visible {
+    background: #ffffff;
+    color: #213eff;
+}
+
+
+/* =========================================
+   32. POPUP BODY
+========================================= */
+
+.popup-body {
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+
+    width: 100%;
+
+    min-height: 0;
+
+    padding: 22px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    -webkit-overflow-scrolling: touch;
+
+    text-align: left;
+
+    scrollbar-width: thin;
+    scrollbar-color: #0400eb #080b12;
+}
+
+
+/* PROFILE LAYOUT */
+
+.personnel-popup .popup-profile {
+    display: grid !important;
+
+    grid-template-columns: minmax(0, 1fr) 260px !important;
+
+    gap: 20px !important;
+
+    align-items: start !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+/* PERSONNEL INFORMATION - LEFT */
+
+.personnel-popup .popup-information {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 16px !important;
+
+    border: 1px solid rgba(255, 161, 0, 0.4);
+
+    background: rgba(255, 161, 0, 0.03);
+
+    text-align: left !important;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   35. PERSONNEL PHOTOGRAPH
+   RIGHT COLUMN
+========================================= */
+.personnel-popup .popup-photo {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.personnel-popup .popup-photo img {
+    display: block !important;
+
+    width: 100% !important;
+    max-width: 260px !important;
+
+    height: auto !important;
+    max-height: 320px !important;
+
+    object-fit: contain !important;
+
+    border: 2px solid #213eff;
+}
+
+/* =========================================
+   36. PERSONNEL REPORT SECTIONS
+========================================= */
+
+.popup-summary,
+.popup-records {
+
+    width: 100%;
+
+    min-width: 0;
+
+    margin: 0;
+
+    padding: 16px;
+
+    border: 1px solid rgba(255, 161, 0, 0.4);
+
+    background: rgba(255, 161, 0, 0.03);
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+}
+
+.popup-summary h3,
+.popup-records h3 {
+
+    color: #ffa100;
+
+    border-bottom: 1px solid #0400eb;
+
+    padding-bottom: 8px;
+
+    margin: 0 0 16px;
+
+    font-size: 15px;
+
+    font-weight: normal;
+
+    line-height: 1.5;
+
+}
+
+.popup-summary h4,
+.popup-records h4 {
+
+    color: #ffa100;
+
+    margin: 22px 0 12px;
+
+    font-size: 14px;
+
+    font-weight: normal;
+
+}
+
+.popup-summary p,
+.popup-records p {
+
+    margin: 0 0 16px;
+
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* =========================================
+   37. POPUP SCROLLBAR
+========================================= */
+
+.popup-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.popup-body::-webkit-scrollbar-track {
+    background: #080b12;
+}
+
+.popup-body::-webkit-scrollbar-thumb {
+    background: #0400eb;
+}
+
+
+/* =========================================
+   38. TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 800px) {
+
+    .personnel-popup {
+
+        width: calc(100vw - 30px);
+
+        max-height: 92vh;
+        max-height: 92dvh;
+
+    }
+
+    .popup-window {
+
+        max-height: 92vh;
+        max-height: 92dvh;
+
+    }
+
+    .popup-body {
+
+        padding: 18px;
+
+        gap: 15px;
+
+    }
+
+    .personnel-popup .popup-profile {
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(140px, 220px) !important;
+
+        gap: 12px !important;
+
+    }
+
+    .personnel-popup .popup-information {
+
+        padding: 12px !important;
+
+        font-size: 12px;
+
+    }
+
+    .personnel-popup .popup-photo img {
+
+        max-width: 220px !important;
+
+        max-height: 260px !important;
+
+    }
+
+    .popup-summary,
+    .popup-records {
+
+        font-size: 12px;
+
+    }
+
+}
+
+/* PROFILE: INFORMATION LEFT / PHOTO RIGHT */
+
+.personnel-popup .popup-profile {
+    display: grid !important;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(100px, 35%) !important;
+
+    grid-template-rows: auto !important;
+
+    align-items: start !important;
+
+    gap: 12px !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+/* INFORMATION */
+
+.personnel-popup .popup-information {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+
+    padding: 12px !important;
+
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+/* PHOTOGRAPH */
+
+.personnel-popup .popup-photo {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+
+    display: flex !important;
+
+    justify-content: center !important;
+    align-items: flex-start !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.personnel-popup .popup-photo img {
+    width: 100% !important;
+
+    max-width: 100% !important;
+    max-height: 240px !important;
+
+    height: auto !important;
+
+    object-fit: contain !important;
+}
+
+/* =========================================
+   40. SMALL PHONE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 380px) {
+
+    .personnel-popup {
+
+        width: calc(100vw - 12px);
+
+        max-height: 95vh;
+        max-height: 95dvh;
+
+    }
+
+    .popup-window {
+
+        max-height: 95vh;
+        max-height: 95dvh;
+
+    }
+
+    .popup-titlebar {
+
+        padding: 9px;
+
+    }
+
+    .popup-titlebar h2 {
+
+        font-size: 12px;
+
+    }
+
+    .popup-body {
+
+        padding: 9px;
+
+        gap: 10px;
+
+    }
+
+
+    /* KEEP BOTH COLUMNS SIDE BY SIDE */
+
+    .personnel-popup .popup-profile {
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(85px, 35%) !important;
+
+        gap: 8px !important;
+
+    }
+
+    .personnel-popup .popup-information {
+
+        grid-column: 1 !important;
+
+        grid-row: 1 !important;
+
+        padding: 8px !important;
+
+        font-size: 10px;
+
+    }
+
+    .personnel-popup .popup-photo {
+
+        grid-column: 2 !important;
+
+        grid-row: 1 !important;
+
+    }
+
+    .personnel-popup .popup-photo img {
+
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        max-height: 200px !important;
+
+    }
+
+    .popup-summary,
+    .popup-records {
+
+        padding: 10px;
+
+        font-size: 11px;
+
+    }
+
+}
+
+/* =========================================
+   SMALL PHONE PROFILE STACKING
+========================================= */
+
+@media (max-width: 480px) {
+
+    .personnel-popup .popup-profile {
+        display: flex !important;
+
+        flex-direction: column !important;
+        align-items: center !important;
+
+        gap: 16px !important;
+    }
+
+    /* PORTRAIT ABOVE PROFILE TEXT */
+
+    .personnel-popup .popup-photo {
+        order: -1 !important;
+
+        width: 100% !important;
+
+        justify-content: center !important;
+    }
+
+    .personnel-popup .popup-photo img {
+        width: auto !important;
+
+        max-width: 75% !important;
+        max-height: 260px !important;
+
+        height: auto !important;
+
+        object-fit: contain !important;
+    }
+
+    /* PROFILE INFORMATION */
+
+    .personnel-popup .popup-information {
+        order: 1 !important;
+
+        width: 100% !important;
+
+        padding: 14px !important;
+
+        font-size: 14px !important;
+        line-height: 1.8 !important;
+    }
+
+}
+
+/* =========================================
+   41. LANDSCAPE PHONE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 900px) and (orientation: landscape) {
+
+    .personnel-popup {
+
+        width: min(850px, calc(100vw - 24px));
+
+        max-height: 94vh;
+        max-height: 94dvh;
+
+    }
+
+    .popup-window {
+
+        max-height: 94vh;
+        max-height: 94dvh;
+
+    }
+
+    .popup-body {
+
+        padding: 12px;
+
+    }
+
+    .personnel-popup .popup-profile {
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(150px, 220px) !important;
+
+    }
+
+    .personnel-popup .popup-photo img {
+
+        max-height: 200px !important;
+
+    }
+
+}
+
+
+/* =========================================
+   42. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .personnel-popup,
+    .personnel-popup::backdrop {
+
+        transition: none;
+
+    }
+
+    .personnel-card,
+    .database-button,
+    .return-button {
+
+        transition: none;
+
+    }
+
+    body::before {
+
+        animation: none;
+
+    }
+
+}
+
+
+/* =========================================
+   43. PERSONNEL FILE PARAGRAPH SPACING
+========================================= */
+
+.personnel-popup .popup-body p {
+
+    line-height: 1.7;
+
+}
+
+.personnel-popup .popup-body h3 {
+
+    margin: 28px 0 18px;
+
+}
+
+.personnel-popup .popup-body h4 {
+
+    margin: 22px 0 14px;
+
+}
+
+
+/* =========================================
+   44. CHARACTER NAME HIGHLIGHTING
+========================================= */
+
+.personnel-popup .popup-body .gordon-name,
+.personnel-popup .popup-body .coomer-name,
+.personnel-popup .popup-body .bubby-name,
+.personnel-popup .popup-body .tommy-name,
+.personnel-popup .popup-body .benrey-name {
+
+    display: inline;
+
+    font-style: normal;
+
+    font-size: inherit;
+
+    letter-spacing: normal;
+
+    background: transparent;
+
+    transition: none;
+
+}
+
+
+/* GORDON FREEMAN */
+
+.personnel-popup .popup-body .gordon-name {
+
+    font-family: "Roboto", Arial, sans-serif;
+
+    font-weight: 500;
+
+    color: #FFA100;
+
+    text-shadow: none;
+
+}
+
+
+/* DR. COOMER */
+
+.personnel-popup .popup-body .coomer-name {
+
+    font-family: "Retron2000", sans-serif;
+
+    font-weight: normal;
+
+    color: #10F419;
+
+    text-shadow: 1px 1px 2px #000000;
+
+}
+
+
+/* BUBBY */
+
+.personnel-popup .popup-body .bubby-name {
+
+    font-family: "Sylfaen", serif;
+
+    font-weight: normal;
+
+    color: #2DECF4;
+
+    text-shadow: 1px 1px 2px #000000;
+
+}
+
+
+/* TOMMY COOLATTA */
+
+.personnel-popup .popup-body .tommy-name {
+
+    font-family: "Finurlig", sans-serif;
+
+    font-weight: 400;
+
+    color: #F9F903;
+
+    text-shadow:
+        0 0 2px rgba(0, 0, 0, 0.65),
+        0 0 4px rgba(0, 0, 0, 0.35);
+
+}
+
+
+/* BENREY */
+
+.personnel-popup .popup-body .benrey-name {
+
+    font-family: "Speedwriter", sans-serif;
+
+    font-weight: normal;
+
+    color: #0400EB;
+
+    text-shadow:
+        0 0 4px rgba(255, 255, 255, 0.85),
+        0 0 7px rgba(255, 255, 255, 0.85),
+        0 0 12px rgba(255, 255, 255, 0.45),
+        0 0 18px rgba(4, 0, 235, 0.35);
+
+}
+
+
+/* ============================================================
+   DARNOLD
+   TERMINAL GROTESQUE / ORANGE / BLACK DROP SHADOW
+   ============================================================ */
+
+.event-log .darnold-name {
+    font-family: "Terminal Grotesque", sans-serif;
+    font-weight: 400;
+    color: #F1650D;
+    text-shadow:
+        2px 2px 2px #000000,
+        0 0 3px rgba(0, 0, 0, 0.65);
+}
+
+
+/* ============================================================
+   G-MAN
+   ARIAL / BLACK / WHITE GLOW
+   ============================================================ */
+
+.event-log .gman-name {
+    font-family: Arial, sans-serif;
+    font-weight: 400;
+    color: #000000;
+    text-shadow:
+        0 0 3px #FFFFFF,
+        0 0 6px #FFFFFF,
+        0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+
+/* ============================================================
+   DEVIL GUN MODE
+   DPCOMIC / RED / BLACK DROP SHADOW
+   ============================================================ */
+
+.event-log .devil-gun-mode-name {
+    font-family: "DPComic", sans-serif;
+    font-weight: 400;
+    color: #FF0000;
+    text-shadow:
+        2px 2px 2px #000000,
+        0 0 4px rgba(0, 0, 0, 0.65);
+}
+
+
+/* ============================================================
+   RADIO
+   UNISPACE BOLD / GREEN GLOW
+   ============================================================ */
+
+.event-log .radio-name {
+    font-family: "Unispace", monospace;
+    font-weight: 700;
+    color: #38423A;
+    text-shadow:
+        0 0 3px #15840C,
+        0 0 8px #15840C,
+        0 0 2px #15840C;
+}
+
+
+/* ============================================================
+   VOX
+   TICKING TIMEBOMB BB / RED / BLACK DROP SHADOW
+   ============================================================ */
+
+.event-log .vox-name {
+    font-family: "Ticking Timebomb BB", sans-serif;
+    font-weight: 400;
+    color: #FF0000;
+    text-shadow:
+        2px 2px 2px #000000,
+        0 0 4px rgba(0, 0, 0, 0.65);
+}
+
+/* CHARACTER NAME FONT PROTECTION */
+
+.personnel-popup .popup-body span.gordon-name,
+.personnel-popup .popup-body span.coomer-name,
+.personnel-popup .popup-body span.bubby-name,
+.personnel-popup .popup-body span.tommy-name,
+.personnel-popup .popup-body span.benrey-name {
+
+    text-decoration: none;
+
+    background-color: transparent;
+
+}
+
+.event-log .darnold-name { 
+    font-family: "Terminal Grotesque", sans-serif;
+    color: #F1650D;
+    text-shadow: 2px 2px 2px #000, 0 0 3px rgba(0,0,0,.65);
+}
+
+.event-log .gman-name {
+    font-family: Arial, sans-serif;
+    color: #000;
+    text-shadow: 0 0 3px #fff, 0 0 6px #fff, 0 0 10px rgba(255,255,255,.8);
+}
+
+.event-log .devil-gun-mode-name {
+    font-family: "DPComic", sans-serif;
+    color: #FF0000;
+    text-shadow: 2px 2px 2px #000, 0 0 4px rgba(0,0,0,.65);
+}
+
+.event-log .radio-name {
+    font-family: "Unispace", monospace;
+    font-weight: 700;
+    color: #38423A;
+    text-shadow: 0 0 3px #15840C, 0 0 8px #15840C, 0 0 2px #15840C;
+}
+
+.event-log .vox-name {
+    font-family: "Ticking Timebomb BB", sans-serif;
+    color: #FF0000;
+    text-shadow: 2px 2px 2px #000, 0 0 4px rgba(0,0,0,.65);
+}
+
+/*===BENREY NAME STYLING SPECIALEDITION===*/
+
+.benrey-name {
+    white-space: nowrap;
+}
+.benrey-name strong {
+    color: inherit;
+    font-weight: bold;
+}
+
+.personnel-popup .popup-body .benrey-name strong {
+    font-family: "Trebuchet MS", sans-serif !important;
+    color: #ffffff !important;
+    font-weight: bold !important;
+    text-shadow: none !important;
+}
+
+@font-face {
+    font-family: "Terminal Grotesque";
+    src: url("fonts/terminal-grotesque.grotesque-regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Ticking Timebomb BB";
+    src: url("fonts/ticking-timebomb-bb.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "DPComic";
+    src: url("fonts/DPComic.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* =========================================
+   14. SYSTEM BACKUP INFORMATION
+========================================= */
+
+.backup-info {
+    position: absolute;
+
+    right: 15px;
+    bottom: 15px;
+
+    z-index: 2;
+
+    text-align: right;
+
+    font-size: 10px;
+    line-height: 1.5;
+}
+/* =========================================
+   HOMEPAGE CONTENT WARNING
+========================================= */
+
+.content-warning {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+
+    width: min(1100px, calc(100vw - 60px));
+
+    height: auto;
+    max-height: 96vh;
+    max-height: 96dvh;
+
+    margin: auto;
+    padding: 25px 45px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #FFA100;
+
+    background: #000000;
+    color: #ffffff;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    text-align: center;
+
+    opacity: 0;
+    transform: translateY(15px);
+
+    transition:
+        opacity 400ms ease,
+        transform 400ms ease;
+}
+
+
+/* =========================================
+   OPEN ANIMATION
+========================================= */
+
+.content-warning.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   CLOSE ANIMATION
+========================================= */
+
+.content-warning.is-closing {
+    opacity: 0;
+    transform: translateY(15px);
+}
+
+
+/* =========================================
+   BACKDROP
+========================================= */
+
+.content-warning::backdrop {
+    background: rgba(0, 0, 0, 0);
+
+    transition:
+        background-color 400ms ease;
+}
+
+.content-warning.is-visible::backdrop {
+    background: rgba(0, 0, 0, 0.70);
+}
+
+.content-warning.is-closing::backdrop {
+    background: rgba(0, 0, 0, 0);
+}
+
+
+/* =========================================
+   WARNING CONTAINER
+========================================= */
+
+.warning-container {
+    display: flex;
+    flex-direction: column;
+
+    justify-content: flex-start;
+    align-items: center;
+
+    width: 100%;
+    max-width: 950px;
+
+    min-height: 0;
+
+    flex-shrink: 0;
+
+    margin: auto;
+}
+
+
+/* =========================================
+   MAIN HEADING
+========================================= */
+
+.warning-title {
+    width: 100%;
+    max-width: 100%;
+
+    margin: 0 0 22px;
+
+    color: #FFA100;
+
+    font-size: clamp(16px, 2.5vw, 28px);
+
+    font-weight: bold;
+    font-style: italic;
+
+    line-height: 1.3;
+
+    text-align: center;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.warning-introduction {
+    width: 100%;
+    max-width: 850px;
+
+    margin-bottom: 22px;
+}
+
+.warning-introduction h2 {
+    margin-bottom: 12px;
+
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.warning-introduction p {
+    font-size: 19px;
+    line-height: 1.5;
+}
+
+.warning-introduction h2:last-child {
+    margin-top: 8px;
+}
+
+
+/* =========================================
+   WARNING CONTENT
+========================================= */
+
+.warning-content {
+    width: 100%;
+    max-width: 850px;
+}
+
+
+/* =========================================
+   CONTENT CATEGORIES
+========================================= */
+
+.warning-categories {
+    width: 100%;
+
+    margin-bottom: 22px;
+
+    font-size: clamp(17px, 1.9vw, 21px);
+
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.warning-categories p {
+    margin-bottom: 7px;
+}
+
+
+/* =========================================
+   ACKNOWLEDGEMENT
+========================================= */
+
+.warning-acknowledgement {
+    width: 100%;
+    max-width: 750px;
+
+    margin-bottom: 22px;
+
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   VIEWER DISCRETION
+========================================= */
+
+.warning-discretion {
+    margin-bottom: 18px;
+
+    font-size: clamp(25px, 3.5vw, 40px);
+
+    font-weight: bold;
+    font-style: italic;
+
+    line-height: 1.3;
+}
+
+
+/* =========================================
+   CONTINUE BUTTON
+========================================= */
+
+.warning-continue {
+    display: inline-flex;
+
+    justify-content: center;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    width: auto;
+    max-width: 100%;
+
+    padding: 10px 22px;
+
+    margin: 0 auto 5px;
+
+    border: 1px solid #FFA100;
+    border-radius: 0;
+
+    background: transparent;
+
+    color: #FFA100;
+
+    font-family: "Trebuchet MS", sans-serif;
+
+    font-size: clamp(20px, 3vw, 32px);
+
+    font-weight: bold;
+    line-height: 1.3;
+
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        color 0.25s ease,
+        background-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+
+/* =========================================
+   CONTINUE BUTTON HOVER
+========================================= */
+
+.warning-continue:hover,
+.warning-continue:focus-visible {
+    color: #000000;
+
+    background: #FFA100;
+
+    transform: scale(1.03);
+}
+
+.warning-continue:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 5px;
+}
+
+
+/* =========================================
+   DESKTOP RESPONSIVENESS
+========================================= */
+
+@media (min-width: 601px) {
+
+    .content-warning {
+        overflow-y: hidden;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+
+    .content-warning {
+        display: flex;
+
+        justify-content: flex-start;
+        align-items: center;
+
+        width: calc(100vw - 28px);
+
+        max-height: 92vh;
+        max-height: 92dvh;
+
+        margin: auto;
+
+        padding: 24px 18px;
+
+        overflow-x: hidden;
+        overflow-y: auto;
+
+        text-align: center;
+    }
+
+
+    /* WARNING CONTAINER */
+
+    .warning-container {
+        width: 100%;
+
+        justify-content: flex-start;
+        align-items: center;
+
+        margin: 0 auto;
+
+        flex-shrink: 0;
+    }
+
+
+    /* MAIN HEADING */
+
+    .warning-title {
+        width: 100%;
+        max-width: 100%;
+
+        font-size: clamp(15px, 5vw, 23px);
+
+        line-height: 1.35;
+
+        white-space: normal;
+
+        overflow-wrap: break-word;
+        word-break: normal;
+
+        margin-bottom: 20px;
+    }
+
+
+    /* INTRODUCTION */
+
+    .warning-introduction {
+        width: 100%;
+
+        margin-bottom: 20px;
+    }
+
+    .warning-introduction h2 {
+        font-size: 18px;
+        line-height: 1.4;
+
+        margin-bottom: 10px;
+    }
+
+    .warning-introduction p {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+
+    /* CONTENT CATEGORIES */
+
+    .warning-categories {
+        font-size: 15px;
+        line-height: 1.55;
+
+        margin-bottom: 20px;
+    }
+
+    .warning-categories p {
+        margin-bottom: 8px;
+    }
+
+
+    /* ACKNOWLEDGEMENT */
+
+    .warning-acknowledgement {
+        font-size: 14px;
+        line-height: 1.6;
+
+        margin-bottom: 20px;
+    }
+
+
+    /* VIEWER DISCRETION */
+
+    .warning-discretion {
+        font-size: clamp(22px, 6vw, 27px);
+
+        line-height: 1.3;
+
+        margin-bottom: 14px;
+    }
+
+
+    /* CONTINUE BUTTON */
+
+    .warning-continue {
+        display: inline-flex;
+
+        width: auto;
+        max-width: 100%;
+
+        padding: 10px 18px;
+
+        margin: 0 auto 5px;
+
+        font-size: clamp(18px, 5vw, 25px);
+
+        line-height: 1.3;
+
+        white-space: normal;
+    }
+
+}
+
+
+/* =========================================
+   SMALL PHONE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 380px) {
+
+    .content-warning {
+        width: calc(100vw - 20px);
+
+        max-height: 94vh;
+        max-height: 94dvh;
+
+        padding: 19px 13px;
+    }
+
+
+    /* MAIN HEADING */
+
+    .warning-title {
+        font-size: clamp(14px, 4.8vw, 18px);
+
+        margin-bottom: 16px;
+    }
+
+
+    /* INTRODUCTION */
+
+    .warning-introduction h2 {
+        font-size: 16px;
+    }
+
+    .warning-introduction p {
+        font-size: 14px;
+    }
+
+
+    /* CONTENT CATEGORIES */
+
+    .warning-categories {
+        font-size: 13px;
+    }
+
+
+    /* ACKNOWLEDGEMENT */
+
+    .warning-acknowledgement {
+        font-size: 13px;
+    }
+
+
+    /* VIEWER DISCRETION */
+
+    .warning-discretion {
+        font-size: 23px;
+    }
+
+
+    /* CONTINUE BUTTON */
+
+    .warning-continue {
+        font-size: 19px;
+
+        padding: 9px 14px;
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .content-warning,
+    .content-warning::backdrop,
+    .warning-continue {
+        transition: none;
+    }
+
+}
