@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Black Mesa East - Archived File</title>
+
+        <style>
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                background: #050505;
+                color: #d5d5d5;
+                font-family: "Trebuchet MS", monospace;
+                margin: 0;
+                padding: 30px 15px;
+                min-height: 100vh;
+            }
+
+            .terminal {
+                max-width: 800px;
+                margin: 30px auto;
+                border: 1px solid #555;
+                background: #080808;
+                box-shadow: 0 0 30px rgba(255,255,255,0.04);
+            }
+
+            .titlebar {
+                background: #bdbdbd;
+                color: #080808;
+                padding: 7px 12px;
+                font-size: 12px;
+                font-weight: bold;
+                display: flex;
+                justify-content: space-between;
+            }
+
+            .content {
+                padding: 30px 35px;
+            }
+
+            .system {
+                color: #888;
+                font-size: 11px;
+                line-height: 1.9;
+            }
+
+            .system span {
+                color: #ddd;
+            }
+
+            .prompt {
+                color: #aaa;
+                margin: 25px 0 15px;
+                font-size: 13px;
+            }
+
+            h1 {
+                font-size: 21px;
+                font-weight: normal;
+                letter-spacing: 2px;
+                margin: 25px 0 8px;
+            }
+
+            .file-info {
+                font-size: 11px;
+                color: #888;
+                line-height: 1.9;
+            }
+
+            .line {
+                border: none;
+                border-top: 1px dashed #555;
+                margin: 25px 0;
+            }
+
+            .section {
+                margin: 25px 0;
+            }
+
+            .section-title {
+                color: #fff;
+                font-size: 13px;
+                letter-spacing: 2px;
+                margin-bottom: 12px;
+            }
+
+            .section p {
+                font-size: 13px;
+                line-height: 1.9;
+                margin: 5px 0;
+                color: #bbb;
+            }
+
+            strong {
+                color: #fff;
+                font-weight: bold;
+            }
+
+            a {
+                color: #ddd;
+                text-decoration: underline;
+            }
+
+            a:hover {
+                color: #fff;
+                background: #333;
+            }
+
+            .end {
+                color: #777;
+                font-size: 11px;
+                line-height: 2;
+                margin-top: 35px;
+            }
+
+            .cursor {
+                display: inline-block;
+                width: 8px;
+                height: 14px;
+                background: #ddd;
+                vertical-align: middle;
+                animation: blink 1s steps(2, start) infinite;
+            }
+
+            @keyframes blink {
+                to { visibility: hidden; }
+            }
+
+            .scanlines {
+                pointer-events: none;
+                position: fixed;
+                inset: 0;
+                z-index: 10;
+                background: repeating-linear-gradient(
+                    to bottom,
+                    transparent 0px,
+                    rgba(255,255,255,0.018) 1px,
+                    transparent 2px,
+                    transparent 4px
+                );
+            }
+
+            @media(max-width: 600px) {
+                .content {
+                    padding: 22px 18px;
+                }
+
+                h1 {
+                    font-size: 17px;
+                }
+            }
+        </style>
+    </head> 
+
+    <body>
+
+        <div class="scanlines"></div>
+
+        <div class="terminal">
+
+            <div class="titlebar">
+                <span>BLACK MESA EAST - ARCHIVE TERMINAL</span>
+                <span>[ _ ] [ X ]</span>
+            </div>
+
+            <div class="content">
+
+                <div class="system">
+                    BLACK MESA EAST ARCHIVAL DATABASE<br>
+                    ----------------------------------------<br>
+                    SYSTEM STATUS: <span>OPERATIONAL</span><br>
+                    FILE STATUS: <span>RECOVERED</span><br>
+                    ACCESS LEVEL: <span>PUBLIC ARCHIVE</span><br>
+                    ----------------------------------------
+                </div>
+
+                <div class="prompt">
+                    C:\BME\DATABASE\ARCHIVES> DIR
+                </div>
+
+                <div class="file-info">
+                    Directory of C:\BME\DATABASE\ARCHIVES<br><br>
+                    CREDITS.TXT &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; PERSONNEL RECORD<br>
+                    ARCHIVE_LOG &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; SYSTEM RECORD<br>
+                    <br>
+                    2 FILE(S) FOUND
+                </div>
+
+                <hr class="line">
+
+                <div class="prompt">
+                    C:\BME\DATABASE\ARCHIVES> OPEN CREDITS.TXT
+                </div>
+
+                <h1>BLACK MESA EAST</h1>
+                <div class="file-info">
+                    LAB ARCHIVE DATABASE<br>
+                    DOCUMENT TYPE: ACKNOWLEDGEMENTS<br>
+                    FILE REFERENCE: BME-CR-001
+                </div>
+
+                <hr class="line">
+
+                <div class="section">
+                    <div class="section-title">[ WEBSITE DEVELOPMENT ]</div>
+                    <p>Website Created by:</p>
+                    <p><strong>Rianne Empaynado (RKE2006)</strong></p>
+                </div>
+
+                <hr class="line">
+
+                <div class="section">
+                    <div class="section-title">[ INTELLECTUAL PROPERTY ]</div>
+                    <p>Half-Life / Half-Life 2 belongs to Valve.</p>
+                    <p>Half-Life VR but the AI is Self-Aware created by WayneradioTV and friends.</p>
+                </div>
+
+                <hr class="line">
+
+                <div class="section">
+                    <div class="section-title">[ EXTERNAL RESOURCES ]</div>
+                    <p>
+                        <a href="https://blendogames.itch.io/black-mesa-facility-map"
+                        target="_blank" rel="noopener noreferrer">
+                            BLACK MESA FACILITY MAP
+                        </a>
+                    </p>
+                    <p>Used in Site Locations.</p>
+                </div>
+
+                <hr class="line">
+
+                <div class="section">
+                    <div class="section-title">[ MEDIA & ARTWORK ]</div>
+                    <p>All screenshots and audio clips belong to their respective owners.</p>
+                    <p>Illustrations and animations are created by RKE2006.</p>
+                    <p>Animated on Toonsquid.</p>
+                    <p>Illustrated on Procreate.</p>
+                </div>
+
+                <hr class="line">
+
+                <div class="section">
+                    <div class="section-title">[ PROJECT INFORMATION ]</div>
+                    <p>This website was created for my ART-225 Project.</p>
+                    <p>If there are any errors or issues, please feel free to reach out!</p>
+                </div>
+
+                <hr class="line">
+
+                <div class="section">
+                    <div class="section-title">[ SPECIAL THANKS ]</div>
+                    <p>Renata Ballo, my ART225 Professor, for her support!</p>
+                    <p>My friends on Tumblr.</p>
+                    <p>My lovely silly for testing the website for me :D</p>
+                </div>
+
+                <hr class="line">
+
+                <div class="end">
+                    END OF FILE.<br>
+                    C:\BME\DATABASE\ARCHIVES> _
+                    <span class="cursor"></span>
+                    <br><br>
+                    WARNING: THIS DOCUMENT HAS BEEN ARCHIVED.<br>
+                    BLACK MESA EAST // INTERNAL DATABASE
+                </div>
+
+            </div>
+        </div>
+
+    </body>
+
+</html>
